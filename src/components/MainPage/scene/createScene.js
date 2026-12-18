@@ -104,6 +104,11 @@ export async function createScene({
           tex.generateMipmaps = false;
           tex.minFilter = THREE.LinearFilter;
           tex.magFilter = THREE.LinearFilter;
+        } else {
+          tex.generateMipmaps = true;
+          tex.minFilter = THREE.LinearMipmapLinearFilter;
+          tex.magFilter = THREE.LinearFilter;
+          tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
         }
         return [key, tex];
       })
@@ -177,13 +182,19 @@ export async function createScene({
     const doorCenterY = (doorway.y0 + doorway.y1) / 2;
 
     // 3. Cats
-    const catsMesh = makePlane(
-      catsCfg.width,
-      catsCfg.height,
-      textures.cats,
-      renderOrder.cats
-    );
-    setPos(catsMesh, catsCfg.x, catsCfg.y);
+    const catGeometry = new THREE.PlaneGeometry(catsCfg.width, catsCfg.height);
+    const catMaterial = new THREE.MeshBasicMaterial({
+      map: textures.cat,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+    });
+    for (const x of catsCfg.centers) {
+      const cat = new THREE.Mesh(catGeometry, catMaterial);
+      cat.renderOrder = renderOrder.cats;
+      setPos(cat, x, catsCfg.y);
+      scene.add(cat);
+    }
 
     // 4. Petals (single InstancedMesh draw call)
     const petalTexture = createPetalTexture();
@@ -220,29 +231,26 @@ export async function createScene({
     let activePetalCount = petalCfg.baseCount;
 
     // 5. Lantern pivot groups
-    function createLantern(tex, cfg) {
+    function createLantern(cfg, mirrored = false) {
       const group = new THREE.Group();
       const geom = new THREE.PlaneGeometry(cfg.width, cfg.height);
       const mat = new THREE.MeshBasicMaterial({
-        map: tex,
+        map: textures.lantern,
         transparent: true,
         depthTest: false,
         depthWrite: false,
       });
       const mesh = new THREE.Mesh(geom, mat);
       mesh.renderOrder = renderOrder.lanterns;
-      mesh.position.set(
-        cfg.x0 + cfg.width / 2 - cfg.px,
-        -cfg.height / 2,
-        0
-      );
+      mesh.position.set((mirrored ? -1 : 1) * cfg.width * (0.5 - 0.292), -cfg.height / 2, 0);
+      if (mirrored) mesh.scale.x = -1;
       group.add(mesh);
       scene.add(group);
       return { group, cfg };
     }
 
-    const lanternLeft = createLantern(textures.lanternLeft, lanCfg.left);
-    const lanternRight = createLantern(textures.lanternRight, lanCfg.right);
+    const lanternLeft = createLantern(lanCfg.left);
+    const lanternRight = createLantern(lanCfg.right, true);
 
     let layout = initialLayout;
 

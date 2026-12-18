@@ -18,26 +18,22 @@ export const SCENE_CONFIG = {
     height: 405,
   },
   cats: {
-    width: 268,
+    width: 96 * (211 / 306),
     height: 96,
-    x: 366,
     y: 468,
+    centers: [268.5, 333.5, 398.5, 463.5],
   },
   lanterns: {
     left: {
-      x0: 0,
       y0: 9,
-      width: 87,
-      height: 195,
-      px: 43.5,
+      width: 180 * 0.6875,
+      height: 180,
       edgeOffset: 46,
     },
     right: {
-      x0: 676,
       y0: 5,
-      width: 87,
-      height: 195,
-      px: 719,
+      width: 180 * 0.6875,
+      height: 180,
       edgeOffset: 46,
     },
   },
@@ -77,8 +73,7 @@ export function getHeroAssets() {
   return {
     bg: assetPath("/images/MainPage/bg.jpg"),
     door: assetPath("/images/MainPage/door.jpg"),
-    cats: assetPath("/images/MainPage/cats.png"),
-    lanternLeft: assetPath("/images/MainPage/lantern-left.png"),
-    lanternRight: assetPath("/images/MainPage/lantern-right.png"),
+    cat: assetPath("/images/MainPage/cat.png"),
+    lantern: assetPath("/images/MainPage/lantern.png"),
   };
 }

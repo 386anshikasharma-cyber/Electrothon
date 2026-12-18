@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { REG_CLOSES_AT } from "@/config/event";
+import { COUNTDOWN_COPY, REG_CLOSES_AT } from "@/config/event";
 
 const INITIAL_STATE = {
   days: "--",
@@ -9,7 +9,7 @@ const INITIAL_STATE = {
   minutes: "--",
   seconds: "--",
   isClosed: false,
-  srLabel: "Registration countdown loading.",
+  srLabel: COUNTDOWN_COPY.loading,
 };
 
 function computeSnapshot(targetMs) {
@@ -26,8 +26,8 @@ function computeSnapshot(targetMs) {
     : `${daysNum}:${hoursNum}:${minutesNum}`;
 
   const srLabel = isClosed
-    ? "Registrations closed."
-    : `Registration closes in ${daysNum} days, ${hoursNum} hours, and ${minutesNum} minutes.`;
+    ? `${COUNTDOWN_COPY.afterDeadline}.`
+    : `${COUNTDOWN_COPY.beforeDeadline} ${daysNum} days, ${hoursNum} hours, and ${minutesNum} minutes.`;
 
   return {
     days: pad(daysNum),

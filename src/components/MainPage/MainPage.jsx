@@ -180,9 +180,9 @@ export default function MainPage() {
         />
       )}
 
-      <Navbar reducedMotion={reducedMotion} />
-
       <div className={uiClass}>
+        <Navbar reducedMotion={reducedMotion} />
+
         <h1 className={`${styles.centered} ${styles.title}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -215,9 +215,9 @@ export default function MainPage() {
           </svg>
           Apply with Devfolio
         </a>
-
-        <Countdown />
       </div>
+
+      <Countdown visible={firstFrame || reducedMotion || webglFailed} />
 
       {perfEnabled && perfStats && (
         <div className={styles.perfOverlay} aria-hidden="true">

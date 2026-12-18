@@ -237,8 +237,8 @@
 
 .plate {
   position: absolute;
-  width: calc(23 * var(--u));
-  height: calc(31 * var(--u));
+  width: calc(31 * var(--u));
+  height: calc(37 * var(--u));
   border-radius: calc(7 * var(--u));
   background: linear-gradient(135deg, #f5d47e, #dba63f 50%, #efc766);
   border: calc(0.8 * var(--u)) solid #9a6a1d;

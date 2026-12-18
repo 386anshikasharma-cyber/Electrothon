@@ -65,6 +65,7 @@
   max-width: 96vw;
   pointer-events: auto;
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  text-transform: uppercase;
 }
 
 .navDesktop {
@@ -221,7 +222,13 @@
 .countdownGroup {
   position: absolute;
   inset: 0;
+  z-index: 2;
+  visibility: hidden;
   pointer-events: none;
+}
+
+.countdownReady {
+  visibility: visible;
 }
 
 .srOnly {
@@ -236,36 +243,26 @@
   border: 0;
 }
 
-.plate {
+.countdownValue,
+.countdownUnit {
   position: absolute;
-  border-radius: var(--plate-radius);
-  background: linear-gradient(135deg, #f5d47e, #dba63f 50%, #efc766);
-  border: calc(0.8 * var(--u)) solid #9a6a1d;
+  transform: translate(-50%, -50%);
   color: #8f1717;
   font-variant-numeric: tabular-nums;
   line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 calc(0.5 * var(--u)) 0 rgba(255, 235, 170, 0.55);
 }
 
-.plateValue {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 42%;
-  transform: translateY(-50%);
-  text-align: center;
+.countdownValue {
   font-weight: 800;
-  font-size: var(--plate-value-size);
+  font-size: var(--countdown-font-size);
 }
 
-.plateUnit {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 77%;
-  transform: translateY(-50%);
-  text-align: center;
+.countdownUnit {
   font-weight: 700;
-  font-size: var(--plate-unit-size);
+  font-size: var(--countdown-font-size);
 }
 
 .countdownPill {

@@ -1,6 +1,20 @@
 import { assetPath } from "@/lib/assetPath";
 import { DESIGN_HEIGHT, DESIGN_WIDTH } from "../layout";
 
+export const CATS_AREA = Object.freeze({
+  CAT_W: 86,
+  CAT_H: 125,
+  CAT_PITCH: 84,
+  GROUP_CENTER_X: 366,
+  CAT_CENTER_Y: 446,
+  PLATE_W: 20,
+  PLATE_H: 24,
+  PLATE_DY: 37,
+  PILL_W: 300,
+  PILL_H: 24,
+  PILL_CENTER_Y: 520,
+});
+
 export const SCENE_CONFIG = {
   designWidth: DESIGN_WIDTH,
   designHeight: DESIGN_HEIGHT,
@@ -18,10 +32,11 @@ export const SCENE_CONFIG = {
     height: 405,
   },
   cats: {
-    width: 96 * (211 / 306),
-    height: 96,
-    y: 468,
-    centers: [268.5, 333.5, 398.5, 463.5],
+    width: CATS_AREA.CAT_W,
+    height: CATS_AREA.CAT_H,
+    y: CATS_AREA.CAT_CENTER_Y,
+    groupCenterX: CATS_AREA.GROUP_CENTER_X,
+    pitch: CATS_AREA.CAT_PITCH,
   },
   lanterns: {
     left: {

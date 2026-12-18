@@ -186,7 +186,8 @@
   top: calc(var(--oy) + 169 * var(--u));
   font-size: calc(22 * var(--u));
   color: #ffffff;
-  text-shadow: 0 2px 10px rgba(120, 40, 40, 0.55);
+  text-shadow: 0 1px 2px rgba(90, 20, 30, 0.65),
+    0 2px 12px rgba(120, 40, 40, 0.7);
   white-space: nowrap;
 }
 
@@ -237,8 +238,6 @@
 
 .plate {
   position: absolute;
-  width: calc(31 * var(--u));
-  height: calc(37 * var(--u));
   border-radius: calc(7 * var(--u));
   background: linear-gradient(135deg, #f5d47e, #dba63f 50%, #efc766);
   border: calc(0.8 * var(--u)) solid #9a6a1d;
@@ -255,7 +254,7 @@
   transform: translateY(-50%);
   text-align: center;
   font-weight: 800;
-  font-size: calc(15.3 * var(--u));
+  font-size: var(--plate-value-size);
 }
 
 .plateUnit {
@@ -266,15 +265,11 @@
   transform: translateY(-50%);
   text-align: center;
   font-weight: 700;
-  font-size: calc(5.7 * var(--u));
+  font-size: var(--plate-unit-size);
 }
 
 .countdownPill {
   position: absolute;
-  left: calc(var(--ox) + (367.5 - 130.5) * var(--u));
-  top: calc(var(--oy) + (524 - 11) * var(--u));
-  width: calc(261 * var(--u));
-  height: calc(22 * var(--u));
   border-radius: 9999px;
   background: #bd2424;
   color: #ffffff;

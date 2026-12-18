@@ -189,9 +189,10 @@ export async function createScene({
       depthTest: false,
       depthWrite: false,
     });
-    for (const x of catsCfg.centers) {
+    for (let i = 0; i < 4; i++) {
       const cat = new THREE.Mesh(catGeometry, catMaterial);
       cat.renderOrder = renderOrder.cats;
+      const x = catsCfg.groupCenterX + (i - 1.5) * catsCfg.pitch;
       setPos(cat, x, catsCfg.y);
       scene.add(cat);
     }

@@ -31,8 +31,9 @@ export default function Countdown() {
               top: `calc(var(--oy) + (${y} - ${CATS_AREA.PLATE_H / 2}) * var(--u))`,
               width: `calc(${CATS_AREA.PLATE_W} * var(--u))`,
               height: `calc(${CATS_AREA.PLATE_H} * var(--u))`,
-              "--plate-value-size": `calc(${(15.3 * CATS_AREA.PLATE_H) / 31} * var(--u))`,
-              "--plate-unit-size": `calc(${(5.7 * CATS_AREA.PLATE_H) / 31} * var(--u))`,
+              "--plate-radius": `calc(${CATS_AREA.PLATE_RADIUS} * var(--u))`,
+              "--plate-value-size": `calc(${CATS_AREA.PLATE_VALUE_FONT} * var(--u))`,
+              "--plate-unit-size": `calc(${CATS_AREA.PLATE_UNIT_FONT} * var(--u))`,
             }}
           >
             <span className={styles.plateValue}>{countdown[plate.key]}</span>
@@ -44,7 +45,7 @@ export default function Countdown() {
         aria-hidden="true"
         className={styles.countdownPill}
         style={{
-          left: `calc(var(--ox) + (${CATS_AREA.GROUP_CENTER_X} - ${CATS_AREA.PILL_W / 2}) * var(--u))`,
+          left: `calc(var(--ox) + (${CATS_AREA.PILL_CENTER_X} - ${CATS_AREA.PILL_W / 2}) * var(--u))`,
           top: `calc(var(--oy) + (${CATS_AREA.PILL_CENTER_Y} - ${CATS_AREA.PILL_H / 2}) * var(--u))`,
           width: `calc(${CATS_AREA.PILL_W} * var(--u))`,
           height: `calc(${CATS_AREA.PILL_H} * var(--u))`,

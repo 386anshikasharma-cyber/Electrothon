@@ -2,17 +2,21 @@ import { assetPath } from "@/lib/assetPath";
 import { DESIGN_HEIGHT, DESIGN_WIDTH } from "../layout";
 
 export const CATS_AREA = Object.freeze({
-  CAT_W: 86,
-  CAT_H: 125,
-  CAT_PITCH: 84,
+  CAT_W: 66,
+  CAT_H: 96,
+  CAT_PITCH: 65,
   GROUP_CENTER_X: 366,
-  CAT_CENTER_Y: 446,
-  PLATE_W: 20,
-  PLATE_H: 24,
-  PLATE_DY: 37,
-  PILL_W: 300,
-  PILL_H: 24,
-  PILL_CENTER_Y: 520,
+  CAT_CENTER_Y: 468,
+  PLATE_W: 16,
+  PLATE_H: 20,
+  PLATE_DY: 27.765,
+  PLATE_RADIUS: 4.52,
+  PLATE_VALUE_FONT: 8,
+  PLATE_UNIT_FONT: 2.96,
+  PILL_W: 261,
+  PILL_H: 22,
+  PILL_CENTER_X: 367.5,
+  PILL_CENTER_Y: 524,
 });
 
 export const SCENE_CONFIG = {

@@ -295,9 +295,10 @@ export default function AssortedPrizes() {
 
       const START_OFFSET = 240;
       const totalDistance = scene.clientWidth + START_OFFSET + 80;
-      const samuraiW = samurai.offsetHeight * 0.75;
-      const bladeReach = samuraiW * 0.66;
-      const LUNGE_DIST = 34;
+      const samuraiW = samurai.offsetWidth || samurai.offsetHeight * 0.75;
+      // Align the samurai's extended blade tip (front ~92% of sprite width) to slice the stack center.
+      const bladeReach = samuraiW * 0.92;
+      const LUNGE_DIST = Math.round(samuraiW * 0.28);
       const stackHits = [];
       const stepMarkers = [];
       let prevProgress = 0;
@@ -393,23 +394,28 @@ export default function AssortedPrizes() {
 
         t = addWalkSegment(curX, targetX, t);
 
-        tl.to(samurai, { y: 4, rotation: -10, skewX: -3, x: -5, duration: 0.08, ease: "power2.in" }, t);
-        tl.to(samuraiShadow, { scaleX: 1.08, opacity: 0.96, duration: 0.08, ease: "power2.in" }, t);
-        t += 0.08;
+        // Brief kamae settle before coiling back for the slash
+        t += 0.06;
 
-        tl.to(samuraiRig, { x: lungeX, duration: 0.09, ease: "expo.out" }, t);
-        tl.to(samurai, { y: 2, rotation: 11, skewX: 3.5, x: 4, duration: 0.09, ease: "expo.out" }, t);
+        // Anticipation: lower stance and coil back
+        tl.to(samurai, { y: 6, rotation: -12, skewX: -4, x: -8, duration: 0.16, ease: "power2.in" }, t);
+        tl.to(samuraiShadow, { scaleX: 1.1, opacity: 0.96, duration: 0.16, ease: "power2.in" }, t);
+        t += 0.16;
 
-        const contactTime = t + 0.05;
+        // Snap lunge forward into the mats + crescent slash arc
+        tl.to(samuraiRig, { x: lungeX, duration: 0.16, ease: "expo.out" }, t);
+        tl.to(samurai, { y: 2, rotation: 12, skewX: 4, x: 6, duration: 0.16, ease: "expo.out" }, t);
+
+        const contactTime = t + 0.1;
         if (slashArc && slashSumi && slashWhite) {
           tl.set(slashArc, { xPercent: -50, yPercent: -50, opacity: 1, rotation: -8 }, t + 0.02);
-          tl.fromTo([slashSumi, slashWhite], { strokeDashoffset: 190 }, { strokeDashoffset: 0, duration: 0.1, ease: "expo.out" }, t + 0.02);
-          tl.to(slashArc, { opacity: 0, duration: 0.12, ease: "power2.in" }, contactTime + 0.05);
+          tl.fromTo([slashSumi, slashWhite], { strokeDashoffset: 190 }, { strokeDashoffset: 0, duration: 0.14, ease: "expo.out" }, t + 0.02);
+          tl.to(slashArc, { opacity: 0, duration: 0.16, ease: "power2.in" }, contactTime + 0.08);
         }
 
-        tl.to(courtyardWorld, { x: 2, y: -1.5, duration: 0.025, ease: "none" }, contactTime);
-        tl.to(courtyardWorld, { x: -2, y: 1.5, duration: 0.03, ease: "none" }, contactTime + 0.025);
-        tl.to(courtyardWorld, { x: 0, y: 0, duration: 0.025, ease: "none" }, contactTime + 0.055);
+        tl.to(courtyardWorld, { x: 2.5, y: -1.8, duration: 0.03, ease: "none" }, contactTime);
+        tl.to(courtyardWorld, { x: -2.5, y: 1.8, duration: 0.03, ease: "none" }, contactTime + 0.03);
+        tl.to(courtyardWorld, { x: 0, y: 0, duration: 0.03, ease: "none" }, contactTime + 0.06);
 
         rolls.forEach((roll, i) => {
           const cfg = SCATTER[i];
@@ -417,18 +423,19 @@ export default function AssortedPrizes() {
             x: cfg.x * scaleX,
             y: i * 0.22 * stackHeight + cfg.yPad,
             rotation: cfg.rotation,
-            duration: 0.68,
+            duration: 0.65,
             ease: "bounce.out",
-          }, contactTime + i * 0.03);
+          }, contactTime + i * 0.025);
         });
 
         stackHits.push({ card, hitTime: contactTime });
 
-        t = contactTime + 0.06;
-        tl.to(samurai, { y: 0, rotation: 0, skewX: 0, x: 0, duration: 0.22, ease: "power2.out" }, t + 0.14);
-        tl.to(samuraiShadow, { scaleX: 1, opacity: 0.88, duration: 0.22, ease: "power2.out" }, t + 0.14);
+        // Hitstop hold then zanshin recovery before resuming walk
+        t = contactTime + 0.12;
+        tl.to(samurai, { y: 0, rotation: 0, skewX: 0, x: 0, duration: 0.26, ease: "power2.out" }, t);
+        tl.to(samuraiShadow, { scaleX: 1, opacity: 0.88, duration: 0.26, ease: "power2.out" }, t);
         curX = lungeX;
-        t += 0.36;
+        t += 0.32;
       });
 
       t = addWalkSegment(curX, totalDistance, t);

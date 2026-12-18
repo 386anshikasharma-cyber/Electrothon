@@ -319,6 +319,7 @@ export default function AssortedPrizes() {
           start: "top top",
           end: () => `+=${Math.round(window.innerHeight * 4.4)}`,
           pin: true,
+          pinSpacing: true,
           scrub: 1.1,
           onUpdate: () => {
             const p = tl.progress();

@@ -70,18 +70,7 @@
   position: relative;
   width: 50%;
   height: 100%;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      rgba(255, 210, 150, 0.14) 0 2px,
-      transparent 2px 12px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 210, 150, 0.12) 0 2px,
-      transparent 2px 10px
-    ),
-    linear-gradient(180deg, #5d1e18 0%, #34100d 100%);
+  background: linear-gradient(180deg, #5d1e18 0%, #34100d 100%);
   border: 1.5px solid rgba(235, 185, 115, 0.65);
   box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.65);
   backface-visibility: hidden;
@@ -121,21 +110,11 @@
   z-index: 1;
 }
 
-.prizes-scene .asanoha-overlay,
 .prizes-scene .grain-overlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 1;
-}
-
-.prizes-scene .asanoha-overlay {
-  opacity: 0.04;
-  background-image:
-    linear-gradient(30deg, var(--washi-cream) 1px, transparent 1px),
-    linear-gradient(150deg, var(--washi-cream) 1px, transparent 1px),
-    linear-gradient(90deg, var(--washi-cream) 1px, transparent 1px);
-  background-size: 40px 70px;
 }
 
 .prizes-scene .grain-overlay {

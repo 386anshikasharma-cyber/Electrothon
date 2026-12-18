@@ -21,7 +21,7 @@ const PRIZE_STACKS = [
     kanjiHero: "三位",
     hanko: "入賞",
     tierLabel: "3RD PLACE · TECHNICAL",
-    bounty: "₹25,000",
+    bounty: "COMING SOON",
     perk: "2TB NVMe SSD + API Credits & Bronze Seal",
   },
   {
@@ -33,7 +33,7 @@ const PRIZE_STACKS = [
     kanjiHero: "準優勝",
     hanko: "特選",
     tierLabel: "2ND PLACE · RUNNER-UP",
-    bounty: "₹50,000",
+    bounty: "COMING SOON",
     perk: "Studio Audio + Mechanical Kit & Mentorship",
   },
   {
@@ -45,7 +45,7 @@ const PRIZE_STACKS = [
     kanjiHero: "優勝",
     hanko: "極上",
     tierLabel: "1ST PLACE · CHAMPION",
-    bounty: "₹1,00,000",
+    bounty: "COMING SOON",
     perk: "Pro Workstation + GPU Credits & Plaque",
   },
 ];
@@ -505,7 +505,6 @@ export default function AssortedPrizes() {
           </div>
         </div>
 
-        <div className="asanoha-overlay" aria-hidden="true" />
         <div className="grain-overlay" aria-hidden="true" />
         <h2 className="title" ref={prizesTitleRef}>PRIZES</h2>
         <div className="leaves-layer" ref={leavesLayerRef} aria-hidden="true" />
@@ -569,7 +568,7 @@ export default function AssortedPrizes() {
             </div>
             <span className="hanko-mark">特別</span>
           </div>
-          <strong className="track-cash">₹15,000 × 3 TRACKS</strong>
+          <strong className="track-cash">COMING SOON</strong>
         </div>
       </div>
     </section>

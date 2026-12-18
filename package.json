@@ -1,0 +1,22 @@
+{
+  "name": "electrothon-9",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "optimize-images": "node scripts/optimize-images.js"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "eslint": "^9",
+    "eslint-config-next": "16.5.1"
+  }
+}

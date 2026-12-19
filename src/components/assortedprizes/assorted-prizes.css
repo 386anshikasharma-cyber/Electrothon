@@ -1,0 +1,579 @@
+.prizes-scene {
+  --sumi-black: #141210;
+  --sumi-charcoal: #221f1c;
+  --washi-cream: #f2ece1;
+  --vermilion-red: #9e221b;
+
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 620px;
+  overflow: hidden;
+  background: #2b1815;
+  color: var(--washi-cream);
+  font-family: var(--font-shippori), "Shippori Mincho", serif;
+}
+
+.prizes-scene *,
+.prizes-scene *::before,
+.prizes-scene *::after {
+  box-sizing: border-box;
+}
+
+.prizes-scene .courtyard-world {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.prizes-scene .courtyard-bg {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: max(100%, 177.78vh);
+  height: max(100%, 56.25vw);
+  transform: translateX(-50%);
+  background: #2b1815 url("/images/assorted-prizes/bg.jpg") center bottom / 100% 100% no-repeat;
+  z-index: 0;
+}
+
+.prizes-scene .shrine-gates {
+  position: absolute;
+  left: 50%;
+  bottom: 30.7%;
+  width: 9.8%;
+  height: 16.4%;
+  transform: translateX(-50%);
+  perspective: 700px;
+  display: flex;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.prizes-scene .shrine-portal {
+  position: absolute;
+  inset: 2% 4% 0;
+  background: url("/images/assorted-prizes/interior.jpg") center 54% / cover no-repeat;
+  box-shadow: inset 0 0 18px rgba(255, 200, 120, 0.75);
+  opacity: 0.95;
+}
+
+.prizes-scene .shrine-glow {
+  position: absolute;
+  inset: -18% -30%;
+  background: radial-gradient(circle at center, rgba(255, 224, 150, 0.65) 0%, rgba(255, 175, 85, 0.28) 48%, transparent 74%);
+  opacity: 0;
+  filter: blur(8px);
+}
+
+.prizes-scene .shrine-door {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(180deg, #5d1e18 0%, #34100d 100%);
+  border: 1.5px solid rgba(235, 185, 115, 0.65);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.65);
+  backface-visibility: hidden;
+}
+
+.prizes-scene .shrine-door::after {
+  content: "";
+  position: absolute;
+  top: 52%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f3c87a;
+  box-shadow: 0 0 4px rgba(255, 210, 130, 0.8);
+}
+
+.prizes-scene .shrine-door.left {
+  transform-origin: left center;
+  border-right-color: rgba(20, 8, 6, 0.9);
+}
+
+.prizes-scene .shrine-door.left::after { right: 4px; }
+
+.prizes-scene .shrine-door.right {
+  transform-origin: right center;
+  border-left-color: rgba(20, 8, 6, 0.9);
+}
+
+.prizes-scene .shrine-door.right::after { left: 4px; }
+
+.prizes-scene .courtyard-world::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 42%, rgba(12, 6, 8, 0.62) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.prizes-scene .grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.prizes-scene .grain-overlay {
+  background-image: radial-gradient(rgba(242, 236, 225, 0.06) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+.prizes-scene .title {
+  position: absolute;
+  top: 12%;
+  width: 100%;
+  text-align: center;
+  padding: 0 16px;
+  margin: 0;
+  z-index: 6;
+  pointer-events: none;
+  font-family: var(--font-yuji), var(--font-noto-serif-jp), "Yuji Syuku", "Noto Serif JP", serif;
+  font-size: clamp(2.1rem, 5.2vw, 4.1rem);
+  letter-spacing: 0.22em;
+  color: var(--washi-cream);
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+  font-weight: 400;
+}
+
+.prizes-scene .leaves-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.prizes-scene .leaf {
+  position: absolute;
+  top: -20px;
+  width: 12px;
+  height: 8px;
+  background: linear-gradient(135deg, #d95d2b, #9c2b1b);
+  border-radius: 80% 0 80% 0;
+  opacity: 0.75;
+}
+
+.prizes-scene .stack {
+  position: absolute;
+  bottom: 8.5%;
+  width: clamp(56px, 6vw, 84px);
+  height: clamp(150px, 17vw, 220px);
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.prizes-scene .stack-1 { left: 33%; }
+.prizes-scene .stack-2 { left: 50%; }
+.prizes-scene .stack-3 { left: 67%; }
+
+.prizes-scene .roll {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  transform-origin: center center;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+  will-change: transform;
+}
+
+.prizes-scene .roll:nth-child(1) { bottom: 0%; z-index: 1; }
+.prizes-scene .roll:nth-child(2) { bottom: 23%; z-index: 2; }
+.prizes-scene .roll:nth-child(3) { bottom: 46%; z-index: 3; }
+.prizes-scene .roll:nth-child(4) { bottom: 69%; z-index: 4; }
+
+.prizes-scene .bounty-card {
+  position: absolute;
+  bottom: 104%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(152px, 15.2vw, 215px);
+  background: linear-gradient(160deg, rgba(135, 58, 36, 0.16), rgba(48, 20, 18, 0.24));
+  color: var(--washi-cream);
+  border: 1px solid rgba(247, 223, 192, 0.38);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(24, 8, 6, 0.35), inset 0 1px 0 rgba(255, 226, 185, 0.18);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  overflow: hidden;
+  z-index: 5;
+  cursor: pointer;
+}
+
+.prizes-scene .bounty-card.card-slam-anim {
+  animation: cardSlashImpact 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cardSlashImpact {
+  0%   { transform: translateX(-50%) scale(1.06) translate(-4px, 2px); }
+  25%  { transform: translateX(-50%) scale(0.97) translate(4px, -2px); }
+  55%  { transform: translateX(-50%) scale(1.02) translate(-2px, 1px); }
+  100% { transform: translateX(-50%) scale(1) translate(0, 0); }
+}
+
+.prizes-scene .card-monochrome-cover {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(247, 190, 130, 0.08), rgba(56, 22, 18, 0.18));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  z-index: 3;
+  transition: opacity 0.12s ease, visibility 0.12s ease;
+}
+
+.prizes-scene .bounty-card.unlocked .card-monochrome-cover {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.prizes-scene .kamon-watermark {
+  position: absolute;
+  font-size: 5.2rem;
+  color: rgba(242, 236, 225, 0.06);
+  pointer-events: none;
+}
+
+.prizes-scene .sealed-kanji {
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid rgba(247, 223, 192, 0.55);
+  background: rgba(68, 26, 20, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-yuji), "Yuji Syuku", serif;
+  font-size: 1.75rem;
+  color: #f7dfc0;
+  text-shadow: 0 2px 10px rgba(24, 8, 6, 0.75);
+  filter: blur(0.6px);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.prizes-scene .bounty-card:hover .sealed-kanji {
+  filter: blur(0px);
+  transform: scale(1.06);
+}
+
+.prizes-scene .sealed-sub {
+  font-family: var(--font-ibm-mono), "IBM Plex Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 1.4px;
+  color: #f7dfc0;
+  text-shadow: 0 1px 6px rgba(20, 6, 4, 0.85);
+}
+
+.prizes-scene .card-revealed-content {
+  padding: 12px 22px 12px 12px;
+  position: relative;
+  background: transparent;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+  transition: opacity 0.22s ease 0.08s, visibility 0.22s ease 0.08s;
+}
+
+.prizes-scene .bounty-card.locked .card-revealed-content {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.prizes-scene .vertical-side-note {
+  position: absolute;
+  right: 5px;
+  top: 10px;
+  writing-mode: vertical-rl;
+  font-family: var(--font-noto-serif-jp), "Noto Serif JP", serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(242, 236, 225, 0.45);
+  pointer-events: none;
+}
+
+.prizes-scene .revealed-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.prizes-scene .kanji-hero {
+  font-family: var(--font-yuji), var(--font-noto-serif-jp), "Yuji Syuku", "Noto Serif JP", serif;
+  font-size: clamp(1.35rem, 1.9vw, 1.85rem);
+  line-height: 1;
+  color: var(--washi-cream);
+  filter: url(#sumi-brush-roughness);
+  transform-origin: center;
+}
+
+.prizes-scene .bounty-card.card-slam-anim .kanji-hero {
+  animation: kanjiPopSlam 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes kanjiPopSlam {
+  0%   { transform: scale(1.75) rotate(-6deg); opacity: 0.25; }
+  60%  { transform: scale(0.95) rotate(1deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.prizes-scene .hanko-mark {
+  border: 2px solid #e0473d;
+  color: #ff8075;
+  background: rgba(158, 34, 27, 0.22);
+  font-family: var(--font-noto-serif-jp), "Noto Serif JP", serif;
+  font-weight: 900;
+  font-size: 0.68rem;
+  padding: 2px 5px;
+  transform: rotate(-6deg);
+  filter: url(#sumi-brush-roughness);
+  flex-shrink: 0;
+}
+
+.prizes-scene .tier-label {
+  margin-top: 4px;
+  font-family: var(--font-ibm-mono), "IBM Plex Mono", monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #f3d5a5;
+}
+
+.prizes-scene .sumi-divider {
+  height: 2px;
+  background: rgba(242, 236, 225, 0.45);
+  margin: 7px 0;
+  filter: url(#sumi-brush-roughness);
+}
+
+.prizes-scene .cash-bounty-row {
+  background: rgba(74, 24, 20, 0.34);
+  border: 1px solid rgba(247, 223, 192, 0.28);
+  color: var(--washi-cream);
+  padding: 6px 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 7px;
+  border-radius: 6px;
+}
+
+.prizes-scene .cash-bounty-row span {
+  font-family: var(--font-ibm-mono), "IBM Plex Mono", monospace;
+  font-size: 0.56rem;
+  opacity: 0.8;
+}
+
+.prizes-scene .cash-bounty-row strong {
+  font-family: var(--font-noto-serif-jp), "Noto Serif JP", serif;
+  font-size: clamp(0.88rem, 1.25vw, 1.12rem);
+  font-weight: 900;
+}
+
+.prizes-scene .bounty-perk {
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  padding-left: 7px;
+  border-left: 2.5px solid #e0473d;
+  color: rgba(242, 236, 225, 0.92);
+}
+
+.prizes-scene .samurai-rig {
+  position: absolute;
+  bottom: 4.5%;
+  left: -240px;
+  z-index: 4;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.prizes-scene .samurai-shadow {
+  position: absolute;
+  left: 14%;
+  bottom: 2%;
+  width: 68%;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(16, 6, 4, 0.58) 0%, rgba(16, 6, 4, 0.22) 55%, transparent 76%);
+  filter: blur(2px);
+  transform-origin: center center;
+}
+
+.prizes-scene .samurai {
+  position: relative;
+  display: block;
+  height: clamp(190px, 28vh, 310px);
+  aspect-ratio: 3 / 4;
+  transform-origin: 50% 94%;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4));
+  will-change: transform;
+}
+
+.prizes-scene .samurai-part {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.prizes-scene .samurai-upper {
+  clip-path: inset(0 0 37% 0);
+  transform-origin: 50% 62%;
+}
+
+.prizes-scene .samurai-legs {
+  clip-path: inset(62% 0 0 0);
+  transform-origin: 50% 62%;
+}
+
+.prizes-scene .slash-arc {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: clamp(130px, 13vw, 190px);
+  height: auto;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  filter: drop-shadow(0 0 8px rgba(255, 240, 210, 0.85));
+}
+
+.prizes-scene .fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.prizes-scene .portal-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 226, 168, 0.75), rgba(255, 178, 92, 0.35) 55%, transparent 85%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.prizes-scene .temple-interior {
+  position: absolute;
+  inset: 0;
+  background: #1a0f0c url("/images/assorted-prizes/interior.jpg") center center / cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 84px 20px 36px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+  will-change: transform, opacity;
+}
+
+.prizes-scene .temple-interior::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 35%, rgba(16, 8, 6, 0.55) 100%);
+  pointer-events: none;
+}
+
+.prizes-scene .sanctuary-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.prizes-scene .sanctuary-sub {
+  font-family: var(--font-ibm-mono), "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f3d5a5;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  margin-bottom: 6px;
+}
+
+.prizes-scene .sanctuary-title {
+  margin: 0;
+  font-family: var(--font-yuji), var(--font-noto-serif-jp), "Yuji Syuku", "Noto Serif JP", serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  letter-spacing: 0.16em;
+  color: var(--washi-cream);
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.8);
+  font-weight: 400;
+}
+
+.prizes-scene .track-banner {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 26px;
+  background: linear-gradient(160deg, rgba(135, 58, 36, 0.22), rgba(48, 20, 18, 0.34));
+  color: var(--washi-cream);
+  border: 1px solid rgba(247, 223, 192, 0.42);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(16, 6, 4, 0.55), inset 0 1px 0 rgba(255, 226, 185, 0.22);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  cursor: pointer;
+}
+
+.prizes-scene .track-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.prizes-scene .track-perks {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: rgba(242, 236, 225, 0.9);
+  border-left: 3px solid #e0473d;
+  padding-left: 12px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+}
+
+.prizes-scene .track-cash {
+  background: rgba(74, 24, 20, 0.48);
+  border: 1px solid rgba(247, 223, 192, 0.36);
+  color: var(--washi-cream);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-family: var(--font-noto-serif-jp), "Noto Serif JP", serif;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+@media (max-width: 768px) {
+  .prizes-scene .stack-1 { left: 20%; }
+  .prizes-scene .stack-2 { left: 50%; }
+  .prizes-scene .stack-3 { left: 80%; }
+  .prizes-scene .bounty-card {
+    bottom: 112%;
+    width: clamp(102px, 27vw, 148px);
+  }
+  .prizes-scene .card-revealed-content { padding: 8px 16px 8px 8px; }
+  .prizes-scene .bounty-perk,
+  .prizes-scene .cash-bounty-row span,
+  .prizes-scene .vertical-side-note { display: none; }
+}

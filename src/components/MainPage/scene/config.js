@@ -7,6 +7,7 @@ export const CATS_AREA = Object.freeze({
   CAT_PITCH: 144,
   GROUP_CENTER_X: 960,
   CAT_CENTER_Y: 934,
+  PORTRAIT_CAT_CENTER_Y: 918,
   TABLET_W: 70,
   TABLET_H: 73,
   TABLET_CENTER_DX: -0.5,
@@ -19,6 +20,7 @@ export const CATS_AREA = Object.freeze({
   PILL_H: 62,
   PILL_CENTER_X: 960,
   PILL_CENTER_Y: 799.5,
+  PORTRAIT_PILL_CENTER_Y: 778,
 });
 
 export const SCENE_CONFIG = {
@@ -41,18 +43,27 @@ export const SCENE_CONFIG = {
     width: CATS_AREA.CAT_W,
     height: CATS_AREA.CAT_H,
     y: CATS_AREA.CAT_CENTER_Y,
+    portraitY: CATS_AREA.PORTRAIT_CAT_CENTER_Y,
     groupCenterX: CATS_AREA.GROUP_CENTER_X,
     pitch: CATS_AREA.CAT_PITCH,
   },
   lanterns: {
+    portraitScale: 0.85,
+    portraitTitleTopBase: 222 - 52.5,
+    portraitTitleCenterY: 222,
+    portraitTitleCapHalf: 52.5,
+    portraitMinTitleGap: 12,
+    portraitMinY0: 8,
     left: {
       y0: 112,
+      portraitY0: 33,
       width: 177,
       height: 382,
       edgeOffset: 138,
     },
     right: {
       y0: 112,
+      portraitY0: 33,
       width: 177,
       height: 382,
       edgeOffset: 138,

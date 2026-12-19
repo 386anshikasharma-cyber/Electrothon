@@ -282,27 +282,51 @@ export async function createScene({
       camera.bottom = layout.bottom;
       camera.updateProjectionMatrix();
 
+      const catY = nextLayout.isPortrait ? catsCfg.portraitY : catsCfg.y;
       catMeshes.forEach((cat, i) => {
         cat.scale.set(layout.fit, layout.fit, 1);
         setPos(
           cat,
           catsCfg.groupCenterX + (i - 1.5) * catsCfg.pitch * layout.fit,
-          catsCfg.y
+          catY
         );
       });
 
       const topClip = Math.max(0, -layout.top);
       if (lanternLeft && lanternRight) {
-        lanternLeft.group.scale.set(layout.fit, layout.fit, 1);
-        lanternRight.group.scale.set(layout.fit, layout.fit, 1);
+        const lanternScale =
+          layout.fit * (nextLayout.isPortrait ? lanCfg.portraitScale : 1);
+        let leftY0 = nextLayout.isPortrait
+          ? lanternLeft.cfg.portraitY0
+          : lanternLeft.cfg.y0;
+        let rightY0 = nextLayout.isPortrait
+          ? lanternRight.cfg.portraitY0
+          : lanternRight.cfg.y0;
+
+        if (nextLayout.isPortrait) {
+          const titleTop =
+            lanCfg.portraitTitleCenterY - lanCfg.portraitTitleCapHalf * layout.fit;
+          const maxBottom = titleTop - lanCfg.portraitMinTitleGap;
+          leftY0 = Math.max(
+            lanCfg.portraitMinY0,
+            Math.min(leftY0, maxBottom - lanternLeft.cfg.height * lanternScale)
+          );
+          rightY0 = Math.max(
+            lanCfg.portraitMinY0,
+            Math.min(rightY0, maxBottom - lanternRight.cfg.height * lanternScale)
+          );
+        }
+
+        lanternLeft.group.scale.set(lanternScale, lanternScale, 1);
+        lanternRight.group.scale.set(lanternScale, lanternScale, 1);
         lanternLeft.group.position.set(
-          layout.left + lanternLeft.cfg.edgeOffset * layout.fit,
-          -(lanternLeft.cfg.y0 + topClip),
+          layout.left + lanternLeft.cfg.edgeOffset * lanternScale,
+          -(leftY0 + topClip),
           0
         );
         lanternRight.group.position.set(
-          layout.right - lanternRight.cfg.edgeOffset * layout.fit,
-          -(lanternRight.cfg.y0 + topClip),
+          layout.right - lanternRight.cfg.edgeOffset * lanternScale,
+          -(rightY0 + topClip),
           0
         );
       }

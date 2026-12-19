@@ -24,8 +24,8 @@ export default function Countdown({ visible }) {
       <span className={styles.srOnly}>{countdown.srLabel}</span>
       {PLATES.map((plate, index) => {
         const x = `calc(var(--ox) + ${CATS_AREA.GROUP_CENTER_X} * var(--u) + ${CATS_AREA.TABLET_CENTER_DX} * var(--u) * var(--fit) + (${index} - 1.5) * ${CATS_AREA.CAT_PITCH} * var(--u) * var(--fit))`;
-        const valueY = `calc(var(--oy) + ${CATS_AREA.CAT_CENTER_Y} * var(--u) + (${CATS_AREA.TABLET_CENTER_DY} - ${CATS_AREA.TABLET_H / 2} + ${CATS_AREA.TABLET_H * CATS_AREA.VALUE_Y_RATIO}) * var(--u) * var(--fit))`;
-        const unitY = `calc(var(--oy) + ${CATS_AREA.CAT_CENTER_Y} * var(--u) + (${CATS_AREA.TABLET_CENTER_DY} - ${CATS_AREA.TABLET_H / 2} + ${CATS_AREA.TABLET_H * CATS_AREA.UNIT_Y_RATIO}) * var(--u) * var(--fit))`;
+        const valueY = `calc(var(--oy) + var(--cat-y) * var(--u) + (${CATS_AREA.TABLET_CENTER_DY} - ${CATS_AREA.TABLET_H / 2} + ${CATS_AREA.TABLET_H * CATS_AREA.VALUE_Y_RATIO}) * var(--u) * var(--fit))`;
+        const unitY = `calc(var(--oy) + var(--cat-y) * var(--u) + (${CATS_AREA.TABLET_CENTER_DY} - ${CATS_AREA.TABLET_H / 2} + ${CATS_AREA.TABLET_H * CATS_AREA.UNIT_Y_RATIO}) * var(--u) * var(--fit))`;
         return (
           <Fragment key={plate.key}>
             <span
@@ -57,10 +57,10 @@ export default function Countdown({ visible }) {
         aria-hidden="true"
         className={styles.countdownPill}
         style={{
-          left: `calc(var(--ox) + ${CATS_AREA.PILL_CENTER_X} * var(--u) - ${CATS_AREA.PILL_W / 2} * var(--u) * var(--fit))`,
-          top: `calc(var(--oy) + (${CATS_AREA.PILL_CENTER_Y} - ${CATS_AREA.PILL_H / 2}) * var(--u))`,
-          width: `calc(${CATS_AREA.PILL_W} * var(--u) * var(--fit))`,
-          height: `calc(${CATS_AREA.PILL_H} * var(--u))`,
+          left: `calc(var(--ox) + ${CATS_AREA.PILL_CENTER_X} * var(--u) - var(--pill-w) / 2 * var(--u) * var(--fit))`,
+          top: `calc(var(--oy) + var(--pill-y) * var(--u) - var(--pill-h) / 2 * var(--u))`,
+          width: "calc(var(--pill-w) * var(--u) * var(--fit))",
+          height: "calc(var(--pill-h) * var(--u))",
         }}
       >
         {countdown.isClosed

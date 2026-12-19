@@ -18,6 +18,7 @@ export function computeLayout(vw, vh) {
       ? safeVh / DESIGN_HEIGHT
       : Math.max(safeVw / DESIGN_WIDTH, safeVh / DESIGN_HEIGHT);
 
+  const isPortrait = safeVw < 700 || aspect < PORTRAIT_ASPECT_THRESHOLD;
   const fit = aspect < PORTRAIT_ASPECT_THRESHOLD
     ? Math.min(1, (0.92 * safeVw) / (s * 1100))
     : 1;
@@ -35,6 +36,7 @@ export function computeLayout(vw, vh) {
     vh: safeVh,
     s,
     fit,
+    isPortrait,
     ox,
     oy,
     left,

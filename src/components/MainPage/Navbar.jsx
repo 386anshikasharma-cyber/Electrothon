@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { NAV_LINKS } from "@/config/event";
 import styles from "./MainPage.module.css";
 
-export default function Navbar({ reducedMotion }) {
+export default function Navbar({ ref, reducedMotion }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuId = useId();
 
@@ -38,7 +38,7 @@ export default function Navbar({ reducedMotion }) {
   };
 
   return (
-    <nav aria-label="Primary" className={styles.nav}>
+    <nav ref={ref} aria-label="Primary" className={styles.nav}>
       <div className={styles.navDesktop}>
         {NAV_LINKS.map((link) => (
           <a

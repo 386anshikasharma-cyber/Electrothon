@@ -1,11 +1,10 @@
-export const DESIGN_WIDTH = 765;
-export const DESIGN_HEIGHT = 546;
+export const DESIGN_WIDTH = 1920;
+export const DESIGN_HEIGHT = 1080;
 
 const PORTRAIT_ASPECT_THRESHOLD = 1.1;
-const PORTRAIT_DIVISOR = 520;
 
 /**
- * Compute scale, origin offsets, and orthographic camera bounds for the 765x546 design space.
+ * Compute scale, origin offsets, and orthographic camera bounds for the 1920x1080 design space.
  * @param {number} vw
  * @param {number} vh
  */
@@ -19,9 +18,9 @@ export function computeLayout(vw, vh) {
       ? safeVh / DESIGN_HEIGHT
       : Math.max(safeVw / DESIGN_WIDTH, safeVh / DESIGN_HEIGHT);
 
-  if (aspect < PORTRAIT_ASPECT_THRESHOLD) {
-    s = safeVw / PORTRAIT_DIVISOR;
-  }
+  const fit = aspect < PORTRAIT_ASPECT_THRESHOLD
+    ? Math.min(1, (0.92 * safeVw) / (s * 1100))
+    : 1;
 
   const ox = (safeVw - DESIGN_WIDTH * s) / 2;
   const oy = (safeVh - DESIGN_HEIGHT * s) / 2;
@@ -35,6 +34,7 @@ export function computeLayout(vw, vh) {
     vw: safeVw,
     vh: safeVh,
     s,
+    fit,
     ox,
     oy,
     left,

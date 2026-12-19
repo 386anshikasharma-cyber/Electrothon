@@ -13,6 +13,7 @@ import styles from "./MainPage.module.css";
 export default function MainPage() {
   const heroRef = useRef(null);
   const canvasRef = useRef(null);
+  const navRef = useRef(null);
   const sceneRef = useRef(null);
   const layoutRef = useRef(computeLayout(1280, 720));
 
@@ -32,6 +33,21 @@ export default function MainPage() {
     el.style.setProperty("--ox", `${layout.ox}px`);
     el.style.setProperty("--oy", `${layout.oy}px`);
     el.style.setProperty("--fit", layout.fit);
+    if (layout.isPortrait) {
+      el.dataset.portrait = "true";
+    } else {
+      delete el.dataset.portrait;
+    }
+
+    if (navRef.current && rect.width >= 700 && rect.width <= 1100) {
+      const navRect = navRef.current.getBoundingClientRect();
+      const logoLeft = rect.left + layout.ox + 60 * layout.s;
+      const maxLogoWidth = Math.max(0, navRect.left - logoLeft - 12);
+      el.style.setProperty("--logo-max-w", `${maxLogoWidth}px`);
+    } else {
+      el.style.removeProperty("--logo-max-w");
+    }
+
     sceneRef.current?.resize();
   }, []);
 
@@ -182,7 +198,15 @@ export default function MainPage() {
       )}
 
       <div className={uiClass}>
-        <Navbar reducedMotion={reducedMotion} />
+        <Navbar ref={navRef} reducedMotion={reducedMotion} />
+
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={assetPath("/images/MainPage/spec-logo.png")}
+          alt="SPEC NITH"
+          draggable={false}
+          className={styles.specLogo}
+        />
 
         <h1 className={`${styles.centered} ${styles.title}`} aria-label="ELECTROTHON 9.0">
           <span aria-hidden="true">ELECTROTHON</span>

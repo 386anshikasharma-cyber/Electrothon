@@ -57,6 +57,28 @@
   transition: none;
 }
 
+.specLogo {
+  position: absolute;
+  left: calc(var(--ox) + 60 * var(--u));
+  top: calc(var(--oy) + 38 * var(--u));
+  width: calc(197 * var(--u));
+  max-width: var(--logo-max-w, none);
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero[data-portrait="true"] .specLogo {
+  display: none;
+}
+
+@media (max-width: 699px), (max-aspect-ratio: 11/10) {
+  .specLogo {
+    display: none;
+  }
+}
+
 .nav {
   position: fixed;
   top: calc(var(--oy) + 64 * var(--u));

@@ -100,7 +100,7 @@ export default function Testimonials() {
   const [paused, setPaused] = useState(false);
   const [resetTick, setResetTick] = useState(0);
 
-  const touchStartXRef = useRef(null);
+  const touchStartRef = useRef(null);
   const justSwipedRef = useRef(false);
   const swipeResetTimerRef = useRef(null);
 
@@ -154,21 +154,23 @@ export default function Testimonials() {
   };
 
   const handleTouchStart = (event) => {
-    touchStartXRef.current = event.touches[0]?.clientX ?? null;
+    const touch = event.touches[0];
+    touchStartRef.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
     setPaused(true);
   };
 
   const handleTouchEnd = (event) => {
     setPaused(false);
-    const startX = touchStartXRef.current;
-    touchStartXRef.current = null;
-    if (startX === null) return;
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start) return;
 
     const touch = event.changedTouches[0];
     if (!touch) return;
 
-    const dx = touch.clientX - startX;
-    if (Math.abs(dx) > SWIPE_THRESHOLD_PX) {
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) > SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy) * 1.15) {
       justSwipedRef.current = true;
       if (swipeResetTimerRef.current !== null) {
         window.clearTimeout(swipeResetTimerRef.current);
@@ -181,7 +183,7 @@ export default function Testimonials() {
   };
 
   const handleTouchCancel = () => {
-    touchStartXRef.current = null;
+    touchStartRef.current = null;
     setPaused(false);
   };
 
@@ -218,8 +220,12 @@ export default function Testimonials() {
           role="region"
           aria-roledescription="carousel"
           aria-label="Testimonials"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          onPointerEnter={(event) => {
+            if (event.pointerType === "mouse") setPaused(true);
+          }}
+          onPointerLeave={(event) => {
+            if (event.pointerType === "mouse") setPaused(false);
+          }}
           onKeyDown={handleKeyDown}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}

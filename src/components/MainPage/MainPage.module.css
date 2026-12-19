@@ -81,11 +81,10 @@
 
 .nav {
   position: fixed;
-  top: calc(var(--oy) + 64 * var(--u));
-  left: calc(var(--ox) + 960 * var(--u));
-  transform: translate(-50%, -50%);
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 3;
-  width: 63vw;
   max-width: 96vw;
   pointer-events: auto;
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
@@ -96,11 +95,11 @@
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  justify-content: space-around;
-  gap: clamp(4px, 0.6vw, 14px);
-  width: 100%;
-  padding: 11px 10px;
-  border-radius: 14px;
+  justify-content: center;
+  gap: clamp(8px, 1vw, 18px);
+  font-size: clamp(10px, 1.05vw, 20px);
+  padding: 0.45em 0.8em;
+  border-radius: 10px;
   background: rgba(150, 115, 100, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.12);
   overflow-x: auto;
@@ -109,8 +108,9 @@
 .navLink {
   color: #ffffff;
   text-decoration: none;
-  font-size: clamp(11px, 1.55vw, 30px);
-  font-weight: 700;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1;
   white-space: nowrap;
   border-radius: 4px;
   transition: opacity 0.15s ease;

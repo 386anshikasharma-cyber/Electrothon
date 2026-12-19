@@ -1,3 +1,4 @@
+import Themes from "@/components/Themes/themes";
 import MainPage from "@/components/MainPage/MainPage";
 import AboutUs from "@/components/AboutUs/AboutUs";
 import AssortedPrizes from "@/components/assortedprizes/AssortedPrizes";
@@ -15,6 +16,7 @@ export default function Home() {
       <MainPage />
       <AboutUs />
       <AssortedPrizes />
+      <Themes />
       {/* <EventsGalleryLoader />
       <RunOfShowLoader />
       <Sponsors />

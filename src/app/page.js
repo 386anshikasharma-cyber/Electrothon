@@ -5,7 +5,7 @@ import AssortedPrizes from "@/components/assortedprizes/AssortedPrizes";
 // import EventsGalleryLoader from "@/components/Gallery/EventsGalleryLoader";
 // import RunOfShowLoader from "@/components/Timeline/RunOfShowLoader";
 // import Sponsors from "@/components/Sponsors/Sponsors";
-// import Testimonials from "@/components/Testimonials/Testimonials";
+import Testimonials from "@/components/Testimonials/Testimonials";
 // import Organizers from "@/components/Organisers/Organisers";
 // import FAQ from "@/components/FAQ/FAQ";
 // import ContactFooter from "@/components/ContactFooter/ContactFooter";
@@ -19,9 +19,9 @@ export default function Home() {
       <Themes />
       {/* <EventsGalleryLoader />
       <RunOfShowLoader />
-      <Sponsors />
+      <Sponsors /> */}
       <Testimonials />
-      <Organizers />
+      {/* <Organizers />
       <FAQ />
       <ContactFooter /> */}
     </>

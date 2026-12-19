@@ -280,11 +280,11 @@
 
 .countdownPill {
   position: absolute;
-  border-radius: 9999px;
+  border-radius: 999px;
   background: #bd2424;
   color: #ffffff;
-  font-size: calc(40 * var(--u) * var(--fit));
-  letter-spacing: 0.06em;
+  font-size: calc(30 * var(--u) * var(--fit));
+  letter-spacing: 0.05em;
   font-weight: 500;
   display: flex;
   align-items: center;

@@ -15,10 +15,10 @@ export const CATS_AREA = Object.freeze({
   UNIT_Y_RATIO: 0.76,
   VALUE_FONT: 39,
   UNIT_FONT: 14.82,
-  PILL_W: 572,
-  PILL_H: 81,
+  PILL_W: 440,
+  PILL_H: 62,
   PILL_CENTER_X: 960,
-  PILL_CENTER_Y: 790,
+  PILL_CENTER_Y: 799.5,
 });
 
 export const SCENE_CONFIG = {

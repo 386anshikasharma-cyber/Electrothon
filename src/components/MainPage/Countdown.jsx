@@ -57,10 +57,10 @@ export default function Countdown({ visible }) {
         aria-hidden="true"
         className={styles.countdownPill}
         style={{
-          left: `calc(var(--ox) + ${CATS_AREA.PILL_CENTER_X} * var(--u) - ${CATS_AREA.PILL_W / 2} * var(--u) * var(--fit))`,
-          top: `calc(var(--oy) + var(--pill-y) * var(--u) - ${CATS_AREA.PILL_H / 2} * var(--u))`,
-          width: `calc(${CATS_AREA.PILL_W} * var(--u) * var(--fit))`,
-          height: `calc(${CATS_AREA.PILL_H} * var(--u))`,
+          left: `calc(var(--ox) + ${CATS_AREA.PILL_CENTER_X} * var(--u) - var(--pill-w) / 2 * var(--u) * var(--fit))`,
+          top: `calc(var(--oy) + var(--pill-y) * var(--u) - var(--pill-h) / 2 * var(--u))`,
+          width: "calc(var(--pill-w) * var(--u) * var(--fit))",
+          height: "calc(var(--pill-h) * var(--u))",
         }}
       >
         {countdown.isClosed

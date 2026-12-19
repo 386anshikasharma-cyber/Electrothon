@@ -6,6 +6,8 @@
   --title-y: 287;
   --subtitle-y: 420;
   --cta-y: 545;
+  --pill-w: 440;
+  --pill-h: 62;
   --pill-y: 799.5;
   --cat-y: 934;
   position: relative;
@@ -22,7 +24,9 @@
   --title-y: 222;
   --subtitle-y: 367;
   --cta-y: 497;
-  --pill-y: 778;
+  --pill-w: 396;
+  --pill-h: 56;
+  --pill-y: 781;
   --cat-y: 918;
 }
 
@@ -31,7 +35,9 @@
     --title-y: 222;
     --subtitle-y: 367;
     --cta-y: 497;
-    --pill-y: 778;
+    --pill-w: 396;
+    --pill-h: 56;
+    --pill-y: 781;
     --cat-y: 918;
   }
 }
@@ -382,6 +388,16 @@
   justify-content: center;
   white-space: nowrap;
   line-height: 1;
+}
+
+.hero[data-portrait="true"] .countdownPill {
+  font-size: calc(27 * var(--u) * var(--fit));
+}
+
+@media (max-width: 699px), (max-aspect-ratio: 11/10) {
+  .countdownPill {
+    font-size: calc(27 * var(--u) * var(--fit));
+  }
 }
 
 .perfOverlay {

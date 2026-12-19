@@ -1,4 +1,4 @@
-import MainPage from "@/components/MainPage/mainpage";
+import MainPage from "@/components/MainPage/MainPage";
 import AboutUs from "@/components/AboutUs/AboutUs";
 import AssortedPrizes from "@/components/assortedprizes/AssortedPrizes";
 // import EventsGalleryLoader from "@/components/Gallery/EventsGalleryLoader";

@@ -98,25 +98,30 @@ export async function createScene({
     const entries = Object.entries(assets);
     const results = await Promise.all(
       entries.map(async ([key, url]) => {
-        const tex = await loader.loadAsync(url);
-        tex.colorSpace = THREE.SRGBColorSpace;
-        if (key === "bg" || key === "door") {
-          tex.generateMipmaps = false;
-          tex.minFilter = THREE.LinearFilter;
-          tex.magFilter = THREE.LinearFilter;
-        } else {
-          tex.generateMipmaps = true;
-          tex.minFilter = THREE.LinearMipmapLinearFilter;
-          tex.magFilter = THREE.LinearFilter;
-          tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        try {
+          const tex = await loader.loadAsync(url);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          if (key === "bg" || key === "door") {
+            tex.generateMipmaps = false;
+            tex.minFilter = THREE.LinearFilter;
+            tex.magFilter = THREE.LinearFilter;
+          } else {
+            tex.generateMipmaps = true;
+            tex.minFilter = THREE.LinearMipmapLinearFilter;
+            tex.magFilter = THREE.LinearFilter;
+            tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+          }
+          return [key, tex];
+        } catch (err) {
+          console.error(`[MainPage] Failed to load ${key} texture (${url})`, err);
+          return [key, null];
         }
-        return [key, tex];
       })
     );
 
     if (disposed) {
       for (const [, tex] of results) {
-        tex.dispose();
+        tex?.dispose();
       }
       renderer.dispose();
       return {
@@ -128,7 +133,7 @@ export async function createScene({
     }
 
     const textures = Object.fromEntries(results);
-    loadedTextures.push(...Object.values(textures));
+    loadedTextures.push(...Object.values(textures).filter(Boolean));
 
     function makePlane(w, h, map, zOrder, materialOpts = {}) {
       const geometry = new THREE.PlaneGeometry(w, h);
@@ -150,35 +155,45 @@ export async function createScene({
     }
 
     // 1. Background (5W x H, mirrored repeat)
-    textures.bg.wrapS = THREE.MirroredRepeatWrapping;
-    const bgMesh = makePlane(W * 5, H, textures.bg, renderOrder.bg, {
-      transparent: false,
-    });
-    setPos(bgMesh, W / 2, H / 2);
-    const bgUv = bgMesh.geometry.attributes.uv;
-    for (let i = 0; i < bgUv.count; i++) {
-      bgUv.setX(i, bgUv.getX(i) * 5 - 2);
+    if (textures.bg) {
+      textures.bg.wrapS = THREE.MirroredRepeatWrapping;
+      const bgMesh = makePlane(W * 5, H, textures.bg, renderOrder.bg, {
+        transparent: false,
+      });
+      setPos(bgMesh, W / 2, H / 2);
+      const bgUv = bgMesh.geometry.attributes.uv;
+      for (let i = 0; i < bgUv.count; i++) {
+        bgUv.setX(i, bgUv.getX(i) * 5 - 2);
+      }
     }
+
+    const initialLayout = getLayout();
 
     // 2. Sliding doors clipped to [X0, X1]
     const clipPlanes = [
       new THREE.Plane(new THREE.Vector3(1, 0, 0), -doorway.x0),
       new THREE.Plane(new THREE.Vector3(-1, 0, 0), doorway.x1),
     ];
-    const doorLeft = makePlane(
-      doorway.width,
-      doorway.height,
-      textures.door,
-      renderOrder.door,
-      { transparent: false, clippingPlanes: clipPlanes }
-    );
-    const doorRight = makePlane(
-      doorway.width,
-      doorway.height,
-      textures.door,
-      renderOrder.door,
-      { transparent: false, clippingPlanes: clipPlanes }
-    );
+    let doorLeft = null;
+    let doorRight = null;
+    if (textures.door) {
+      textures.door.repeat.x = 0.618 / 0.689;
+      textures.door.offset.x = (1 - textures.door.repeat.x) / 2;
+      doorLeft = makePlane(
+        doorway.width,
+        doorway.height,
+        textures.door,
+        renderOrder.door,
+        { transparent: false, clippingPlanes: clipPlanes }
+      );
+      doorRight = makePlane(
+        doorway.width,
+        doorway.height,
+        textures.door,
+        renderOrder.door,
+        { transparent: false, clippingPlanes: clipPlanes }
+      );
+    }
     const doorCenterY = (doorway.y0 + doorway.y1) / 2;
 
     // 3. Cats
@@ -189,12 +204,15 @@ export async function createScene({
       depthTest: false,
       depthWrite: false,
     });
-    for (let i = 0; i < 4; i++) {
+    const catMeshes = [];
+    for (let i = 0; textures.cat && i < 4; i++) {
       const cat = new THREE.Mesh(catGeometry, catMaterial);
       cat.renderOrder = renderOrder.cats;
       const x = catsCfg.groupCenterX + (i - 1.5) * catsCfg.pitch;
+      cat.scale.set(initialLayout.fit, initialLayout.fit, 1);
       setPos(cat, x, catsCfg.y);
       scene.add(cat);
+      catMeshes.push(cat);
     }
 
     // 4. Petals (single InstancedMesh draw call)
@@ -219,7 +237,6 @@ export async function createScene({
     petalsMesh.frustumCulled = false;
     scene.add(petalsMesh);
 
-    const initialLayout = getLayout();
     const petalData = Array.from({ length: petalCfg.maxCount }, () => ({
       x:
         initialLayout.left +
@@ -243,15 +260,15 @@ export async function createScene({
       });
       const mesh = new THREE.Mesh(geom, mat);
       mesh.renderOrder = renderOrder.lanterns;
-      mesh.position.set((mirrored ? -1 : 1) * cfg.width * (0.5 - 0.292), -cfg.height / 2, 0);
+      mesh.position.set(0, -cfg.height / 2, 0);
       if (mirrored) mesh.scale.x = -1;
       group.add(mesh);
       scene.add(group);
       return { group, cfg };
     }
 
-    const lanternLeft = createLantern(lanCfg.left);
-    const lanternRight = createLantern(lanCfg.right, true);
+    const lanternLeft = textures.lantern ? createLantern(lanCfg.left) : null;
+    const lanternRight = textures.lantern ? createLantern(lanCfg.right, true) : null;
 
     let layout = initialLayout;
 
@@ -265,17 +282,30 @@ export async function createScene({
       camera.bottom = layout.bottom;
       camera.updateProjectionMatrix();
 
+      catMeshes.forEach((cat, i) => {
+        cat.scale.set(layout.fit, layout.fit, 1);
+        setPos(
+          cat,
+          catsCfg.groupCenterX + (i - 1.5) * catsCfg.pitch * layout.fit,
+          catsCfg.y
+        );
+      });
+
       const topClip = Math.max(0, -layout.top);
-      lanternLeft.group.position.set(
-        layout.left + lanternLeft.cfg.edgeOffset,
-        -(lanternLeft.cfg.y0 + topClip),
-        0
-      );
-      lanternRight.group.position.set(
-        layout.right - lanternRight.cfg.edgeOffset,
-        -(lanternRight.cfg.y0 + topClip),
-        0
-      );
+      if (lanternLeft && lanternRight) {
+        lanternLeft.group.scale.set(layout.fit, layout.fit, 1);
+        lanternRight.group.scale.set(layout.fit, layout.fit, 1);
+        lanternLeft.group.position.set(
+          layout.left + lanternLeft.cfg.edgeOffset * layout.fit,
+          -(lanternLeft.cfg.y0 + topClip),
+          0
+        );
+        lanternRight.group.position.set(
+          layout.right - lanternRight.cfg.edgeOffset * layout.fit,
+          -(lanternRight.cfg.y0 + topClip),
+          0
+        );
+      }
 
       activePetalCount = clamp(
         Math.round((petalCfg.baseCount * layout.visibleWidth) / W),
@@ -302,9 +332,11 @@ export async function createScene({
         : clamp((t - openDelay) / openTime, 0, 1);
       const e = easeInOutCubic(k);
 
-      setPos(doorLeft, doorway.x0 + doorway.width / 2 - e * doorway.width, doorCenterY);
-      setPos(doorRight, doorway.x1 - doorway.width / 2 + e * doorway.width, doorCenterY);
-      doorLeft.visible = doorRight.visible = k < 1;
+      if (doorLeft && doorRight) {
+        setPos(doorLeft, doorway.x0 + doorway.width / 2 - e * doorway.width, doorCenterY);
+        setPos(doorRight, doorway.x1 - doorway.width / 2 + e * doorway.width, doorCenterY);
+        doorLeft.visible = doorRight.visible = k < 1;
+      }
 
       if (!uiRevealed && k > uiRevealK) {
         uiRevealed = true;
@@ -312,13 +344,17 @@ export async function createScene({
       }
 
       if (reducedMotion) {
-        lanternLeft.group.rotation.z = 0;
-        lanternRight.group.rotation.z = 0;
+        if (lanternLeft && lanternRight) {
+          lanternLeft.group.rotation.z = 0;
+          lanternRight.group.rotation.z = 0;
+        }
       } else {
-        lanternLeft.group.rotation.z =
-          Math.sin(t * 1.5) * 0.055 + Math.sin(t * 2.7) * 0.015;
-        lanternRight.group.rotation.z =
-          Math.sin(t * 1.35 + 1.8) * 0.055 + Math.sin(t * 2.4) * 0.015;
+        if (lanternLeft && lanternRight) {
+          lanternLeft.group.rotation.z =
+            Math.sin(t * 1.5) * 0.055 + Math.sin(t * 2.7) * 0.015;
+          lanternRight.group.rotation.z =
+            Math.sin(t * 1.35 + 1.8) * 0.055 + Math.sin(t * 2.4) * 0.015;
+        }
       }
 
       petalsMesh.visible = k > petalRevealK;

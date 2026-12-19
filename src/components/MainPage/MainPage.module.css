@@ -2,6 +2,7 @@
   --u: 1px;
   --ox: 0px;
   --oy: 0px;
+  --fit: 1;
   position: relative;
   width: 100%;
   height: 100vh;
@@ -18,7 +19,7 @@
   background-color: #2a140e;
   background-repeat: no-repeat;
   background-position: var(--ox) var(--oy);
-  background-size: calc(765 * var(--u)) calc(546 * var(--u));
+  background-size: calc(1920 * var(--u)) calc(1080 * var(--u));
   z-index: 0;
 }
 
@@ -58,10 +59,11 @@
 
 .nav {
   position: fixed;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: calc(var(--oy) + 64 * var(--u));
+  left: calc(var(--ox) + 960 * var(--u));
+  transform: translate(-50%, -50%);
   z-index: 3;
+  width: 63vw;
   max-width: 96vw;
   pointer-events: auto;
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
@@ -69,10 +71,13 @@
 }
 
 .navDesktop {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: clamp(10px, 2vw, 28px);
-  padding: 11px 24px;
+  justify-content: space-around;
+  gap: clamp(4px, 0.6vw, 14px);
+  width: 100%;
+  padding: 11px 10px;
   border-radius: 14px;
   background: rgba(150, 115, 100, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -82,8 +87,8 @@
 .navLink {
   color: #ffffff;
   text-decoration: none;
-  font-size: clamp(11px, 1.15vw, 17px);
-  font-weight: 500;
+  font-size: clamp(11px, 1.55vw, 30px);
+  font-weight: 700;
   white-space: nowrap;
   border-radius: 4px;
   transition: opacity 0.15s ease;
@@ -163,38 +168,44 @@
 
 .centered {
   position: absolute;
-  left: calc(var(--ox) + 380 * var(--u));
-  transform: translateX(-50%);
+  left: calc(var(--ox) + 960 * var(--u));
+  transform: translate(-50%, -50%);
   text-align: center;
   white-space: nowrap;
 }
 
 .title {
-  top: calc(var(--oy) + 136 * var(--u));
-  font-size: calc(50 * var(--u));
-  width: 9em;
+  top: calc(var(--oy) + 287 * var(--u));
+  font-family: var(--font-orewa), sans-serif;
+  font-size: calc(144 * var(--u) * var(--fit));
+  font-weight: 400;
   line-height: 1;
-  filter: drop-shadow(0 2px 10px rgba(120, 40, 40, 0.45));
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: calc(26 * var(--u) * var(--fit));
+  text-shadow: 0 4px 18px rgba(120, 40, 40, 0.5);
 }
 
-.titleImg {
-  display: block;
-  width: 100%;
-  height: auto;
+.titleDigits {
+  --font-title-digits: var(--font-norwester);
+  font-family: var(--font-title-digits), system-ui, "Arial Black", sans-serif;
+  font-size: 0.905em;
 }
 
 .subtitle {
-  top: calc(var(--oy) + 169 * var(--u));
-  font-size: calc(22 * var(--u));
+  top: calc(var(--oy) + 420 * var(--u));
+  font-family: var(--font-kogama), sans-serif;
+  font-size: calc(71 * var(--u) * var(--fit));
+  text-transform: capitalize;
   color: #ffffff;
-  text-shadow: 0 1px 2px rgba(90, 20, 30, 0.65),
-    0 2px 12px rgba(120, 40, 40, 0.7);
+  text-shadow: 0 2px 12px rgba(120, 40, 40, 0.7);
   white-space: nowrap;
 }
 
 .devfolio {
-  top: calc(var(--oy) + 235 * var(--u));
-  font-size: calc(15 * var(--u));
+  top: calc(var(--oy) + 545 * var(--u));
+  font-size: calc(30 * var(--u) * var(--fit));
   pointer-events: none;
   display: inline-flex;
   align-items: center;
@@ -204,6 +215,7 @@
   text-decoration: none;
   font-weight: 700;
   border-radius: 0.6em;
+  transform: translate(-50%, -50%);
   padding: 0.65em 1.15em;
   box-shadow: 0 6px 20px rgba(30, 60, 160, 0.35);
   transition: transform 0.2s ease, background-color 0.2s ease;
@@ -216,7 +228,7 @@
 
 .devfolio:hover {
   background: #2458e0;
-  transform: translateX(-50%) translateY(-2px);
+  transform: translate(-50%, calc(-50% - 2px));
 }
 
 .countdownGroup {
@@ -267,10 +279,11 @@
 
 .countdownPill {
   position: absolute;
-  border-radius: 9999px;
+  border-radius: 999px;
   background: #bd2424;
   color: #ffffff;
-  font-size: calc(14.7 * var(--u));
+  font-size: calc(30 * var(--u) * var(--fit));
+  letter-spacing: 0.05em;
   font-weight: 500;
   display: flex;
   align-items: center;

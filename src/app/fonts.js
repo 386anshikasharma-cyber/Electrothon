@@ -15,3 +15,27 @@ export const yujiBoku = localFont({
   display: "swap",
   variable: "--font-yuji",
 });
+
+export const orewa = localFont({
+  src: "../../public/fonts/orewa/OREWA-PersonalUse.otf",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  variable: "--font-orewa",
+});
+
+export const kogama = localFont({
+  src: "../../public/fonts/kogama/KOGAMA-PersonalUse.otf",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  variable: "--font-kogama",
+});
+
+export const norwester = localFont({
+  src: "../../public/fonts/norwester/norwester.otf",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  variable: "--font-norwester",
+});

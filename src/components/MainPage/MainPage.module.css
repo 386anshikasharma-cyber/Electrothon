@@ -201,8 +201,18 @@
   background: rgba(255, 255, 255, 0.12);
 }
 
+/* Portrait: hide the mobile MENU button visually while keeping nav links in the DOM for screen readers and keyboard users. Remove these two rules to show the MENU button again. */
 .hero[data-portrait="true"] .nav {
-  top: 8px;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  pointer-events: none;
 }
 
 .hero[data-portrait="true"] .navDesktop {
@@ -216,7 +226,16 @@
 
 @media (max-width: 699px), (max-aspect-ratio: 11/10) {
   .nav {
-    top: 8px;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    pointer-events: none;
   }
 
   .navDesktop {

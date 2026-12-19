@@ -83,7 +83,7 @@
 .specLogo {
   position: absolute;
   left: calc(var(--ox) + 60 * var(--u));
-  top: calc(var(--oy) + 38 * var(--u));
+  top: calc(var(--oy) + 8 * var(--u));
   width: calc(197 * var(--u));
   max-width: var(--logo-max-w, none);
   height: auto;

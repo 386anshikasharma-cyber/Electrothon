@@ -31,3 +31,11 @@ export const kogama = localFont({
   display: "swap",
   variable: "--font-kogama",
 });
+
+export const norwester = localFont({
+  src: "../../public/fonts/norwester/norwester.otf",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  variable: "--font-norwester",
+});

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { kogama, orewa } from "@/app/fonts";
+import { kogama, norwester, orewa } from "@/app/fonts";
 import { DEVFOLIO_URL } from "@/config/event";
 import { assetPath } from "@/lib/assetPath";
 import Countdown from "./Countdown";
@@ -162,7 +162,7 @@ export default function MainPage() {
     <section
       id="home"
       ref={heroRef}
-      className={`${styles.hero} ${orewa.variable} ${kogama.variable}`}
+      className={`${styles.hero} ${orewa.variable} ${kogama.variable} ${norwester.variable}`}
       aria-label="Electrothon 9.0 Hero"
     >
       {webglFailed ? (

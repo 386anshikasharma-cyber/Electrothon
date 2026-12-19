@@ -188,10 +188,9 @@
 }
 
 .titleDigits {
-  /* TODO: swap to Norwester when the font file is added. */
-  --font-title-digits: var(--font-orewa);
-  font-family: var(--font-title-digits), sans-serif;
-  font-size: 0.53em;
+  --font-title-digits: var(--font-norwester);
+  font-family: var(--font-title-digits), system-ui, "Arial Black", sans-serif;
+  font-size: 0.905em;
 }
 
 .subtitle {

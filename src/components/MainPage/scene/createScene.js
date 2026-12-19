@@ -294,21 +294,38 @@ export async function createScene({
 
       const topClip = Math.max(0, -layout.top);
       if (lanternLeft && lanternRight) {
-        const leftY0 = nextLayout.isPortrait
+        const lanternScale =
+          layout.fit * (nextLayout.isPortrait ? lanCfg.portraitScale : 1);
+        let leftY0 = nextLayout.isPortrait
           ? lanternLeft.cfg.portraitY0
           : lanternLeft.cfg.y0;
-        const rightY0 = nextLayout.isPortrait
+        let rightY0 = nextLayout.isPortrait
           ? lanternRight.cfg.portraitY0
           : lanternRight.cfg.y0;
-        lanternLeft.group.scale.set(layout.fit, layout.fit, 1);
-        lanternRight.group.scale.set(layout.fit, layout.fit, 1);
+
+        if (nextLayout.isPortrait) {
+          const titleTop =
+            lanCfg.portraitTitleCenterY - lanCfg.portraitTitleCapHalf * layout.fit;
+          const maxBottom = titleTop - lanCfg.portraitMinTitleGap;
+          leftY0 = Math.max(
+            lanCfg.portraitMinY0,
+            Math.min(leftY0, maxBottom - lanternLeft.cfg.height * lanternScale)
+          );
+          rightY0 = Math.max(
+            lanCfg.portraitMinY0,
+            Math.min(rightY0, maxBottom - lanternRight.cfg.height * lanternScale)
+          );
+        }
+
+        lanternLeft.group.scale.set(lanternScale, lanternScale, 1);
+        lanternRight.group.scale.set(lanternScale, lanternScale, 1);
         lanternLeft.group.position.set(
-          layout.left + lanternLeft.cfg.edgeOffset * layout.fit,
+          layout.left + lanternLeft.cfg.edgeOffset * lanternScale,
           -(leftY0 + topClip),
           0
         );
         lanternRight.group.position.set(
-          layout.right - lanternRight.cfg.edgeOffset * layout.fit,
+          layout.right - lanternRight.cfg.edgeOffset * lanternScale,
           -(rightY0 + topClip),
           0
         );

@@ -48,6 +48,12 @@ export const SCENE_CONFIG = {
     pitch: CATS_AREA.CAT_PITCH,
   },
   lanterns: {
+    portraitScale: 0.85,
+    portraitTitleTopBase: 222 - 52.5,
+    portraitTitleCenterY: 222,
+    portraitTitleCapHalf: 52.5,
+    portraitMinTitleGap: 12,
+    portraitMinY0: 8,
     left: {
       y0: 112,
       portraitY0: 33,

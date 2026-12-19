@@ -289,7 +289,6 @@
   color: #ffffff;
   font-size: calc(40 * var(--u) * var(--fit));
   letter-spacing: 0.06em;
-  letter-spacing: 0.06em;
   font-weight: 500;
   display: flex;
   align-items: center;

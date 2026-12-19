@@ -205,20 +205,30 @@
 
 .devfolio {
   top: calc(var(--oy) + 545 * var(--u));
+  font-family: var(--font-nunito), system-ui, -apple-system, sans-serif;
   font-size: calc(30 * var(--u) * var(--fit));
+  line-height: 1;
   pointer-events: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.55em;
+  gap: 0.6em;
   background: #3770ff;
   color: #ffffff;
   text-decoration: none;
   font-weight: 700;
-  border-radius: 0.6em;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.5em;
   transform: translate(-50%, -50%);
-  padding: 0.65em 1.15em;
-  box-shadow: 0 6px 20px rgba(30, 60, 160, 0.35);
+  padding: 0.65em 1.1em;
+  box-shadow: 0 4px 14px rgba(30, 60, 160, 0.3);
   transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.devfolioIcon {
+  height: 1.25em;
+  width: auto;
+  flex: none;
+  display: block;
 }
 
 .uiOn .devfolio,

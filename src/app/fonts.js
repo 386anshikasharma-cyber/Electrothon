@@ -1,3 +1,4 @@
+import { Nunito } from "next/font/google";
 import localFont from "next/font/local";
 
 export const japanRamen = localFont({
@@ -38,4 +39,11 @@ export const norwester = localFont({
   style: "normal",
   display: "swap",
   variable: "--font-norwester",
+});
+
+export const nunito = Nunito({
+  subsets: ["latin"],
+  weight: ["700"],
+  display: "swap",
+  variable: "--font-nunito",
 });

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { kogama, norwester, orewa } from "@/app/fonts";
+import { kogama, norwester, nunito, orewa } from "@/app/fonts";
 import { DEVFOLIO_URL } from "@/config/event";
 import { assetPath } from "@/lib/assetPath";
 import Countdown from "./Countdown";
@@ -196,20 +196,18 @@ export default function MainPage() {
         </p>
 
         <a
-          className={`${styles.centered} ${styles.devfolio}`}
+          className={`${styles.centered} ${styles.devfolio} ${nunito.variable}`}
           href={DEVFOLIO_URL}
           target="_blank"
           rel="noopener noreferrer"
         >
-          <svg
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={assetPath("/images/MainPage/devfolio-d.png")}
+            alt=""
             aria-hidden="true"
-            width="1.2em"
-            height="1.2em"
-            viewBox="0 0 24 24"
-            fill="#ffffff"
-          >
-            <path d="M3 4c0-1 .6-1.6 1.6-1.6h6.6c6 0 10.2 3.8 10.2 9.4S17.2 21.6 11.2 21.6H4.6C3.6 21.6 3 21 3 20z" />
-          </svg>
+            className={styles.devfolioIcon}
+          />
           Apply with Devfolio
         </a>
       </div>

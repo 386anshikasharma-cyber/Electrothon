@@ -1,6 +1,7 @@
 import MainPage from "@/components/MainPage/MainPage";
 import AboutUs from "@/components/AboutUs/AboutUs";
 import AssortedPrizes from "@/components/assortedprizes/AssortedPrizes";
+import NewPrizeSection from "@/components/NewPrizeSection/NewPrizeSection";
 // import EventsGalleryLoader from "@/components/Gallery/EventsGalleryLoader";
 // import RunOfShowLoader from "@/components/Timeline/RunOfShowLoader";
 // import Sponsors from "@/components/Sponsors/Sponsors";
@@ -15,6 +16,7 @@ export default function Home() {
       <MainPage />
       <AboutUs />
       <AssortedPrizes />
+      <NewPrizeSection />
       {/* <EventsGalleryLoader />
       <RunOfShowLoader />
       <Sponsors /> */}

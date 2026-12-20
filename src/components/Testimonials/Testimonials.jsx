@@ -205,7 +205,7 @@ export default function Testimonials() {
       <div className="tm-wrap">
         <div className="tm-copy">
           <h2 className="tm-title" id="testimonials-heading">
-            What they say <em>about us</em>
+            TESTIMONIALS
           </h2>
           <p className="tm-sub">
             Hear from the builders, winners and mentors who stepped through the

@@ -1,0 +1,523 @@
+/* ==========================================================================
+   NEW PRIZE SECTION — SCOPED NEXT.JS COMPONENT STYLES
+   Edit the CSS custom properties below to customize the heading text style,
+   font family, size, color, or prize plaque palette anytime.
+   ========================================================================== */
+.nps-track {
+  /* Heading Typography (edit freely) */
+  --prizes-font-family: var(--font-nps-outfit), "Outfit", system-ui, -apple-system, sans-serif;
+  --prizes-font-size: clamp(2.1rem, 4.4vw, 4.4rem);
+  --prizes-font-weight: 600;
+  --prizes-letter-spacing: 0.32em;
+  --prizes-color: #f6d57e;
+  --prizes-glow: rgba(255, 198, 92, 0.42);
+
+  /* Prize Container Palette — Default: Imperial Temple Lacquer */
+  --card-1-bg: linear-gradient(165deg, rgba(122, 22, 26, 0.94) 0%, rgba(50, 9, 15, 0.96) 100%);
+  --card-1-border: rgba(255, 214, 108, 0.85);
+  --card-1-rank: #ffe28a;
+  --card-1-amount: #fffaf0;
+  --card-1-glow: rgba(255, 196, 76, 0.34);
+
+  --card-2-bg: linear-gradient(165deg, rgba(54, 25, 70, 0.92) 0%, rgba(22, 11, 35, 0.96) 100%);
+  --card-2-border: rgba(235, 212, 178, 0.72);
+  --card-2-rank: #f2dfc0;
+  --card-2-amount: #fffaf4;
+  --card-2-glow: rgba(230, 196, 150, 0.22);
+
+  --card-3-bg: linear-gradient(165deg, rgba(84, 34, 22, 0.92) 0%, rgba(36, 13, 12, 0.96) 100%);
+  --card-3-border: rgba(226, 158, 102, 0.72);
+  --card-3-rank: #f2b782;
+  --card-3-amount: #fff6ed;
+  --card-3-glow: rgba(224, 144, 82, 0.22);
+
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  height: 380vh;
+  background: #0d0810;
+  font-family: var(--font-nps-outfit), "Outfit", system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+
+.nps-track *,
+.nps-track *::before,
+.nps-track *::after {
+  box-sizing: border-box;
+}
+
+/* Optional Preset Themes via cardTheme prop */
+.nps-cards-layer[data-card-theme="parchment"] {
+  --card-1-bg: linear-gradient(165deg, rgba(252, 238, 208, 0.96) 0%, rgba(236, 211, 166, 0.97) 100%);
+  --card-1-border: rgba(176, 112, 24, 0.88);
+  --card-1-rank: #961d1c;
+  --card-1-amount: #2b0f10;
+  --card-1-glow: rgba(255, 208, 112, 0.42);
+
+  --card-2-bg: linear-gradient(165deg, rgba(246, 234, 214, 0.95) 0%, rgba(224, 205, 176, 0.96) 100%);
+  --card-2-border: rgba(132, 92, 62, 0.76);
+  --card-2-rank: #5a2b52;
+  --card-2-amount: #221428;
+  --card-2-glow: rgba(235, 205, 160, 0.28);
+
+  --card-3-bg: linear-gradient(165deg, rgba(244, 228, 206, 0.95) 0%, rgba(220, 194, 162, 0.96) 100%);
+  --card-3-border: rgba(148, 86, 46, 0.78);
+  --card-3-rank: #7b351e;
+  --card-3-amount: #2a140d;
+  --card-3-glow: rgba(215, 152, 96, 0.28);
+}
+
+.nps-cards-layer[data-card-theme="twilight"] {
+  --card-1-bg: linear-gradient(165deg, rgba(24, 34, 64, 0.94) 0%, rgba(12, 16, 36, 0.96) 100%);
+  --card-1-border: rgba(255, 210, 102, 0.82);
+  --card-1-rank: #ffd875;
+  --card-1-amount: #ffffff;
+  --card-1-glow: rgba(255, 198, 92, 0.30);
+
+  --card-2-bg: linear-gradient(165deg, rgba(26, 46, 62, 0.92) 0%, rgba(12, 22, 34, 0.96) 100%);
+  --card-2-border: rgba(154, 218, 222, 0.68);
+  --card-2-rank: #a8e4e8;
+  --card-2-amount: #f5fcfd;
+  --card-2-glow: rgba(128, 212, 222, 0.22);
+
+  --card-3-bg: linear-gradient(165deg, rgba(44, 28, 54, 0.92) 0%, rgba(20, 12, 28, 0.96) 100%);
+  --card-3-border: rgba(236, 154, 122, 0.70);
+  --card-3-rank: #f5ae92;
+  --card-3-amount: #fff5f0;
+  --card-3-glow: rgba(236, 144, 112, 0.22);
+}
+
+/* Sticky full-viewport stage */
+.nps-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+  background: #0d0810;
+}
+
+.nps-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+}
+
+.nps-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 58%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle stone-lantern warm breathing glow */
+.nps-lantern {
+  position: absolute;
+  width: 8.5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 178, 72, 0.42) 0%, rgba(255, 130, 42, 0.14) 46%, transparent 74%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  z-index: 2;
+  animation: npsLanternBreath 3.6s ease-in-out infinite alternate;
+}
+
+.nps-lantern--left {
+  left: 36.41%;
+  top: 69.6%;
+}
+
+.nps-lantern--right {
+  left: 63.47%;
+  top: 69.6%;
+  animation-delay: -1.7s;
+}
+
+.nps-stage.is-mobile .nps-lantern,
+.nps-stage.is-tablet .nps-lantern {
+  display: none;
+}
+
+@keyframes npsLanternBreath {
+  0% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.95); }
+  100% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+.nps-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 18;
+}
+
+/* Editable PRIZES Heading (explicit selector overrides globals.css h2 rule) */
+.nps-heading-wrap {
+  position: absolute;
+  top: 9.8%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  text-align: center;
+  width: 92%;
+  pointer-events: none;
+}
+
+h2.nps-heading {
+  display: inline-block;
+  margin: 0;
+  padding: 0.08em 0.25em;
+  font-family: var(--prizes-font-family);
+  font-size: var(--prizes-font-size);
+  font-weight: var(--prizes-font-weight);
+  letter-spacing: var(--prizes-letter-spacing);
+  line-height: 1.08;
+  color: var(--prizes-color);
+  text-indent: var(--prizes-letter-spacing);
+  text-shadow:
+    0 2px 14px rgba(10, 4, 18, 0.72),
+    0 0 28px var(--prizes-glow);
+}
+
+/* Ornate Temple Lacquer Prize Plaques */
+.nps-cards-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.nps-card {
+  --tier-bg: var(--card-3-bg);
+  --tier-border: var(--card-3-border);
+  --tier-rank: var(--card-3-rank);
+  --tier-amount: var(--card-3-amount);
+  --tier-glow: var(--card-3-glow);
+
+  position: absolute;
+  left: var(--stack-x, 50%);
+  top: 52.0%;
+  width: 13.6%;
+  min-width: min(124px, 28vw);
+  padding: 0.42%;
+  border-radius: 7px;
+  background: var(--tier-bg);
+  border: 1.5px solid var(--tier-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.58),
+    0 0 26px var(--tier-glow),
+    inset 0 1px 0 rgba(255, 240, 205, 0.22);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 36px) scale(0.84);
+  will-change: transform, opacity;
+  transition: box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+}
+
+.nps-card--second {
+  --tier-bg: var(--card-2-bg);
+  --tier-border: var(--card-2-border);
+  --tier-rank: var(--card-2-rank);
+  --tier-amount: var(--card-2-amount);
+  --tier-glow: var(--card-2-glow);
+}
+
+.nps-card--first {
+  --tier-bg: var(--card-1-bg);
+  --tier-border: var(--card-1-border);
+  --tier-rank: var(--card-1-rank);
+  --tier-amount: var(--card-1-amount);
+  --tier-glow: var(--card-1-glow);
+  top: 50.8%;
+  width: 14.4%;
+}
+
+.nps-frame {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--tier-border) 55%, transparent);
+  border-radius: 5px;
+  padding: 8% 8% 9%;
+  background: radial-gradient(circle at 50% 10%, rgba(255, 232, 180, 0.12), transparent 68%);
+}
+
+.nps-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--tier-border);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.nps-corner--tl { top: 3px; left: 3px; border-width: 2px 0 0 2px; }
+.nps-corner--tr { top: 3px; right: 3px; border-width: 2px 2px 0 0; }
+.nps-corner--bl { bottom: 3px; left: 3px; border-width: 0 0 2px 2px; }
+.nps-corner--br { bottom: 3px; right: 3px; border-width: 0 2px 2px 0; }
+
+.nps-card.is-interactive {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.nps-card.is-interactive:hover {
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.65),
+    0 0 36px var(--tier-glow),
+    inset 0 1px 0 rgba(255, 244, 214, 0.34);
+}
+
+.nps-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38em;
+  font-size: clamp(0.64rem, 0.92vw, 0.88rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  color: var(--tier-rank);
+  text-transform: uppercase;
+}
+
+.nps-rank::before,
+.nps-rank::after {
+  content: '◆';
+  font-size: 0.56em;
+  opacity: 0.78;
+  text-indent: 0;
+}
+
+.nps-divider {
+  width: 72%;
+  height: 1px;
+  margin: 0.42em auto 0.48em;
+  background: linear-gradient(90deg, transparent, var(--tier-border), transparent);
+}
+
+.nps-amount {
+  font-size: clamp(0.95rem, 1.56vw, 1.54rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--tier-amount);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.28);
+}
+
+.nps-card--first .nps-amount {
+  font-size: clamp(1.02rem, 1.68vw, 1.66rem);
+}
+
+/* Pot stacks & samurai layers */
+.nps-pots-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.nps-pot-shadow {
+  position: absolute;
+  width: 5.0%;
+  height: 1.5%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(12, 6, 4, 0.68) 0%, rgba(12, 6, 4, 0.24) 55%, transparent 78%);
+  transform: translate(-50%, -50%);
+  will-change: left, top, transform, opacity;
+}
+
+.nps-pot-sprite {
+  position: absolute;
+  width: 5.2%;
+  height: auto;
+  transform-origin: center center;
+  will-change: transform, left, top;
+  filter: drop-shadow(0 6px 9px rgba(10, 4, 2, 0.48));
+}
+
+.nps-samurai-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.nps-samurai-shadow {
+  position: absolute;
+  width: 8.6%;
+  height: 2.0%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(10, 5, 4, 0.68) 0%, rgba(10, 5, 4, 0.24) 55%, transparent 80%);
+  transform: translate(-50%, -50%);
+  will-change: left, top, transform, opacity;
+}
+
+.nps-samurai-wrap {
+  position: absolute;
+  width: 13.0%;
+  height: auto;
+  transform-origin: 55% 92%;
+  will-change: transform, left, top;
+  filter: drop-shadow(0 10px 14px rgba(10, 4, 4, 0.45));
+}
+
+.nps-samurai-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Tablet Portrait */
+.nps-stage.is-tablet .nps-heading-wrap {
+  top: 9.5%;
+}
+
+.nps-stage.is-tablet h2.nps-heading {
+  font-size: clamp(2.1rem, 6.2vw, 3.6rem);
+  letter-spacing: 0.26em;
+}
+
+.nps-stage.is-tablet .nps-card {
+  width: 24.0%;
+  top: 47.0%;
+}
+
+.nps-stage.is-tablet .nps-card--first {
+  width: 25.5%;
+  top: 45.6%;
+}
+
+.nps-stage.is-tablet .nps-rank {
+  font-size: clamp(0.68rem, 1.8vw, 0.9rem);
+}
+
+.nps-stage.is-tablet .nps-amount,
+.nps-stage.is-tablet .nps-card--first .nps-amount {
+  font-size: clamp(1.0rem, 2.8vw, 1.45rem);
+}
+
+.nps-stage.is-tablet .nps-pot-sprite {
+  width: 9.2%;
+}
+
+.nps-stage.is-tablet .nps-pot-shadow {
+  width: 8.8%;
+}
+
+.nps-stage.is-tablet .nps-samurai-wrap {
+  width: 19.5%;
+}
+
+.nps-stage.is-tablet .nps-samurai-shadow {
+  width: 13.5%;
+}
+
+/* Mobile Portrait */
+.nps-stage.is-mobile .nps-bg {
+  object-position: 50% 56%;
+}
+
+.nps-stage.is-mobile .nps-heading-wrap {
+  top: 10.5%;
+}
+
+.nps-stage.is-mobile h2.nps-heading {
+  font-size: clamp(1.95rem, 9.5vw, 3.1rem);
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+}
+
+.nps-stage.is-mobile .nps-card {
+  width: 28.0%;
+  min-width: 86px;
+  padding: 3px;
+  top: 49.5%;
+}
+
+.nps-stage.is-mobile .nps-card--first {
+  width: 29.0%;
+  top: 47.5%;
+}
+
+.nps-stage.is-mobile .nps-frame {
+  padding: 9px 4px 10px;
+}
+
+.nps-stage.is-mobile .nps-corner {
+  width: 6px;
+  height: 6px;
+}
+
+.nps-stage.is-mobile .nps-rank {
+  font-size: clamp(0.58rem, 2.7vw, 0.78rem);
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+}
+
+.nps-stage.is-mobile .nps-divider {
+  margin: 5px auto 6px;
+}
+
+.nps-stage.is-mobile .nps-amount,
+.nps-stage.is-mobile .nps-card--first .nps-amount {
+  font-size: clamp(0.82rem, 3.7vw, 1.15rem);
+}
+
+.nps-stage.is-mobile .nps-pot-sprite {
+  width: 12.6%;
+}
+
+.nps-stage.is-mobile .nps-pot-shadow {
+  width: 11.8%;
+  height: 1.2%;
+}
+
+.nps-stage.is-mobile .nps-samurai-wrap {
+  width: 26.5%;
+}
+
+.nps-stage.is-mobile .nps-samurai-shadow {
+  width: 18.0%;
+  height: 1.6%;
+}
+
+/* Mobile Landscape */
+@media (max-height: 520px) and (orientation: landscape) {
+  .nps-heading-wrap {
+    top: 6%;
+  }
+  h2.nps-heading {
+    font-size: clamp(1.5rem, 6vh, 2.4rem);
+  }
+  .nps-card {
+    min-width: 92px;
+    top: 48%;
+  }
+  .nps-card--first {
+    top: 46%;
+  }
+}
+
+@media (max-width: 600px) {
+  .nps-track {
+    height: 320vh;
+  }
+}

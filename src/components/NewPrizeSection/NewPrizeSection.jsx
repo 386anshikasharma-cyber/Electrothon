@@ -50,11 +50,11 @@ const DEVICE_PROFILES = {
     samuraiShadowOffsetY: 13.5,
   },
   mobile: {
-    stackXs: [19.0, 50.0, 81.0],
+    stackXs: [17.5, 50.0, 82.5],
     triggerOffset: 5.5,
     groundY: 80.5,
     verticalStep: 3.9,
-    scatterRadius: 5.4,
+    scatterRadius: 4.8,
     samuraiStartX: 11.0,
     samuraiEndX: 115.0,
     samuraiBaseY: 74.5,
@@ -373,8 +373,11 @@ export default function NewPrizeSection({
       samuraiWrap.style.transform = `translate(-50%, -50%) rotate(${gaitTilt.toFixed(2)}deg)`;
 
       const shadowScale = isMoving ? 1 - Math.abs(Math.sin(strideAngle)) * 0.08 : 1;
+      const stageH = stageEl.clientHeight || 1;
+      const samHalfH = samuraiWrap.offsetHeight ? (samuraiWrap.offsetHeight / stageH) * 50 : 0;
+      const shadowOffsetY = samHalfH > 0 ? samHalfH * 0.94 : activeProfile.samuraiShadowOffsetY;
       samuraiShadow.style.left = `${samX + 0.8}%`;
-      samuraiShadow.style.top = `${activeProfile.samuraiBaseY + activeProfile.samuraiShadowOffsetY}%`;
+      samuraiShadow.style.top = `${activeProfile.samuraiBaseY + shadowOffsetY}%`;
       samuraiShadow.style.transform = `translate(-50%, -50%) scale(${shadowScale.toFixed(3)})`;
       samuraiShadow.style.opacity = samX > 102 ? String(Math.max(0, 1 - (samX - 102) / 6)) : "1";
 

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <g id="burst" fill="none" stroke="currentColor" stroke-width="2">
+      <path id="rays" d="M0-11v-31M0 11v31M11 0h31M-11 0h-31"/>
+      <use href="#rays" transform="rotate(30)"/><use href="#rays" transform="rotate(60)"/>
+      <circle r="47" stroke-dasharray="2 9"/>
+    </g>
+  </defs>
+  <path fill="#1c3044" d="M0 0h240v240H0z"/>
+  <use href="#burst" x="51" y="60" color="#e67352"/>
+  <use href="#burst" transform="translate(192 54) scale(.8)" color="#efd193"/>
+  <circle cx="120" cy="116" r="79" fill="#ad3927"/>
+  <path fill="none" stroke="#e5ac50" stroke-width="9" d="M80 90H49q0 48 48 49m63-49h31q0 48-48 49"/>
+  <path fill="#efbe65" d="M112 137h16v28q0 17 24 19v8H88v-8q24-2 24-19z"/>
+  <path fill="#ffdf91" d="M72 74h96q0 80-48 80T72 74"/>
+  <path fill="#e9ad47" d="M120 74h48q0 80-48 80Z"/>
+  <path fill="#8e3426" d="M120 90l6 13 15 2-11 10 3 15-13-7-13 7 3-15-11-10 15-2z"/>
+  <path stroke="#fff0b8" stroke-width="8" d="M67 74h106"/>
+  <path fill="#101c2c" stroke="#edc57e" stroke-width="3" d="M81 190h78v18H81z"/>
+</svg>

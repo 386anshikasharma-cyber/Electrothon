@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <pattern id="waves" width="44" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 22a22 22 0 0 1 44 0m-38 0a16 16 0 0 1 32 0m-26 0a10 10 0 0 1 20 0" fill="none" stroke="#78908a"/>
+    </pattern>
+    <path id="rib" d="M-2 0l-4-128h12L2 0" fill="#d09a60" stroke="#493024" stroke-width="2"/>
+  </defs>
+  <path fill="#24434b" d="M0 0h240v240H0z"/>
+  <path fill="url(#waves)" opacity=".5" d="M0 0h240v240H0z"/>
+  <g transform="translate(120 187)">
+    <use href="#rib" transform="rotate(-50)"/><use href="#rib" transform="rotate(-40)"/>
+    <use href="#rib" transform="rotate(-30)"/><use href="#rib" transform="rotate(-20)"/>
+    <use href="#rib" transform="rotate(-10)"/><use href="#rib"/>
+    <use href="#rib" transform="rotate(10)"/><use href="#rib" transform="rotate(20)"/>
+    <use href="#rib" transform="rotate(30)"/><use href="#rib" transform="rotate(40)"/>
+    <use href="#rib" transform="rotate(50)"/>
+    <path fill="#fbe7bc" stroke="#dba959" stroke-width="4" d="M-104-87A136 136 0 0 1 104-87L48-40A63 63 0 0 0-48-40Z"/>
+    <circle cy="-99" r="27" fill="#d4442a"/>
+    <path fill="#7f4526" opacity=".22" d="M-104-87l17-17 47 56-8 8zm36-31 21-10 25 69-10 5zm44-16 24-2v73l-11 1zm48 0 23 6-25 69-11-3zm44 16 19 14-47 56-8-6z"/>
+    <circle r="8" fill="#edbe72" stroke="#493024" stroke-width="3"/>
+  </g>
+</svg>

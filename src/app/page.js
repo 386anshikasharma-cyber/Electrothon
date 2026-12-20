@@ -1,9 +1,10 @@
+import Themes from "@/components/Themes/themes";
 import MainPage from "@/components/MainPage/MainPage";
 import AboutUs from "@/components/AboutUs/AboutUs";
 import AssortedPrizes from "@/components/assortedprizes/AssortedPrizes";
 import NewPrizeSection from "@/components/NewPrizeSection/NewPrizeSection";
 // import EventsGalleryLoader from "@/components/Gallery/EventsGalleryLoader";
-// import RunOfShowLoader from "@/components/Timeline/RunOfShowLoader";
+import Timeline from "@/components/Timeline/Timeline";
 // import Sponsors from "@/components/Sponsors/Sponsors";
 import Testimonials from "@/components/Testimonials/Testimonials";
 // import Organizers from "@/components/Organisers/Organisers";
@@ -17,6 +18,9 @@ export default function Home() {
       <AboutUs />
       <AssortedPrizes />
       <NewPrizeSection />
+      <Themes />
+      <Timeline />
+
       {/* <EventsGalleryLoader />
       <RunOfShowLoader />
       <Sponsors /> */}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <g id="lantern">
+      <path stroke="#171d29" stroke-width="3" d="M0 0v44"/>
+      <rect x="-11" y="38" width="22" height="62" fill="#161e29"/>
+      <rect x="-18" y="43" width="36" height="52" rx="16" fill="#ed6038"/>
+      <path fill="none" stroke="#a32d1c" d="M-15 51h30m-33 9h36m-36 9h36m-36 9h36m-33 9h30"/>
+      <path stroke="#f9c161" stroke-width="3" d="M0 100v14"/>
+    </g>
+  </defs>
+  <path fill="#23384b" d="M0 0h240v240H0z"/>
+  <circle cx="120" cy="80" r="52" fill="#ffe6ac"/>
+  <path fill="#526873" d="M0 113l57 22 53-54 130 63v96H0z"/>
+  <path fill="#122633" d="M0 119l135 55 105-67v133H0z"/>
+  <use href="#lantern" x="31"/>
+  <use href="#lantern" x="209"/>
+  <path fill="#101d29" stroke="#ead2a6" stroke-width="4" d="M53 181V98q0-6 6-6h122q6 0 6 6v83z"/>
+  <path fill="none" stroke="#f9d28b" stroke-width="6" d="M100 122l-17 15 17 15m40-30 17 15-17 15"/>
+  <path stroke="#ed6237" stroke-width="6" d="M127 113l-14 48"/>
+  <path fill="#ead2a6" d="M52 180h136l18 15H34z"/>
+  <path fill="#8c9692" d="M34 195h172l-6 5H40z"/>
+</svg>

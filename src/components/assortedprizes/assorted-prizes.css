@@ -1,3 +1,31 @@
+@font-face {
+  font-family: "Orewa";
+  src: url("/fonts/custom/orewa.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  /* Orewa lacks digits; exclude U+0030-0039 so numbers fall back to Norwester */
+  unicode-range: U+0020-002F, U+003A-007E;
+}
+
+@font-face {
+  font-family: "Kogama";
+  src: url("/fonts/custom/kogama.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  /* Kogama lacks digits; exclude U+0030-0039 so numbers fall back to Norwester */
+  unicode-range: U+0020-002F, U+003A-007E;
+}
+
+@font-face {
+  font-family: "Norwester";
+  src: url("/fonts/custom/norwester.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 .prizes-scene {
   --sumi-black: #141210;
   --sumi-charcoal: #221f1c;
@@ -131,7 +159,7 @@
   margin: 0;
   z-index: 6;
   pointer-events: none;
-  font-family: var(--font-yuji), var(--font-noto-serif-jp), "Yuji Syuku", "Noto Serif JP", serif;
+  font-family: "Orewa", "Norwester", var(--font-yuji), var(--font-noto-serif-jp), "Yuji Syuku", "Noto Serif JP", serif;
   font-size: clamp(2.1rem, 5.2vw, 4.1rem);
   letter-spacing: 0.22em;
   color: var(--washi-cream);
@@ -264,7 +292,7 @@
 }
 
 .prizes-scene .sealed-sub {
-  font-family: var(--font-ibm-mono), "IBM Plex Mono", monospace;
+  font-family: "Kogama", "Norwester", var(--font-ibm-mono), "IBM Plex Mono", monospace;
   font-size: 0.6rem;
   letter-spacing: 1.4px;
   color: #f7dfc0;
@@ -338,7 +366,7 @@
 
 .prizes-scene .tier-label {
   margin-top: 4px;
-  font-family: var(--font-ibm-mono), "IBM Plex Mono", monospace;
+  font-family: "Kogama", "Norwester", var(--font-ibm-mono), "IBM Plex Mono", monospace;
   font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.8px;
@@ -509,7 +537,7 @@
 
 .prizes-scene .sanctuary-title {
   margin: 0;
-  font-family: var(--font-yuji), var(--font-noto-serif-jp), "Yuji Syuku", "Noto Serif JP", serif;
+  font-family: "Orewa", "Norwester", var(--font-yuji), var(--font-noto-serif-jp), "Yuji Syuku", "Noto Serif JP", serif;
   font-size: clamp(1.8rem, 4vw, 3rem);
   letter-spacing: 0.16em;
   color: var(--washi-cream);

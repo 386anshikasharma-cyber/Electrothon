@@ -513,7 +513,7 @@ export default function AssortedPrizes() {
         {PRIZE_STACKS.map((item) => (
           <div key={item.tier} className={`stack ${item.stackClass}`}>
             {[0, 1, 2, 3].map((i) => (
-              <img key={i} src="/images/assorted-prizes/roll.png" className="roll" alt="" />
+              <img key={i} src="/images/assorted-prizes/matka.png" className="roll" alt="" />
             ))}
             <article className="bounty-card locked" data-tier={item.tier}>
               <div className="card-monochrome-cover">

@@ -1,23 +1,25 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Outfit } from "next/font/google";
+import { IBM_Plex_Mono, Noto_Serif_JP, Outfit, Shippori_Mincho, Yuji_Syuku } from "next/font/google";
 import { assetPath } from "@/lib/assetPath";
 import "./new-prize-section.css";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-nps-outfit",
-  display: "swap",
-});
+const outfit = Outfit({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-nps-outfit", display: "swap" });
+const notoSerifJp = Noto_Serif_JP({ subsets: ["latin"], weight: ["700", "900"], variable: "--font-noto-serif-jp", display: "swap" });
+const shippori = Shippori_Mincho({ subsets: ["latin"], weight: ["600", "800"], variable: "--font-shippori", display: "swap" });
+const yuji = Yuji_Syuku({ subsets: ["latin"], weight: "400", variable: "--font-yuji", display: "swap" });
+const ibmMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-ibm-mono", display: "swap" });
 
 const STAGE_ASPECT = 1344 / 756;
+
+// Scroll phases within progress [0 .. 1]
 const WALK_START_PROGRESS = 0.02;
 const WALK_END_PROGRESS = 0.94;
-const FALL_SPAN = 0.095;
-const CARD_REVEAL_SPAN = 0.09;
 
+const FALL_SPAN = 0.095;
+
+// Pot scatter trajectories (indices 0..4, bottom pot -> top pot)
 const POT_SLOT_PRESETS = [
   { delay: 0.012, targetRot: -88, restDx: -1.0, bounceHeight: 1.0, peakRise: 0.8 },
   { delay: 0.008, targetRot: 92, restDx: -0.34, bounceHeight: 1.4, peakRise: 1.6 },
@@ -33,7 +35,7 @@ const DEVICE_PROFILES = {
     groundY: 85.5,
     verticalStep: 5.85,
     scatterRadius: 3.2,
-    samuraiStartX: 17.0,
+    samuraiStartX: 16.5,
     samuraiEndX: 108.5,
     samuraiBaseY: 77.5,
     samuraiShadowOffsetY: 15.0,
@@ -43,29 +45,66 @@ const DEVICE_PROFILES = {
     triggerOffset: 4.5,
     groundY: 83.5,
     verticalStep: 5.2,
-    scatterRadius: 5.6,
+    scatterRadius: 5.2,
     samuraiStartX: 12.0,
     samuraiEndX: 112.0,
     samuraiBaseY: 76.5,
     samuraiShadowOffsetY: 13.5,
   },
   mobile: {
-    stackXs: [17.5, 50.0, 82.5],
+    stackXs: [17.0, 50.0, 83.0],
     triggerOffset: 5.5,
-    groundY: 80.5,
-    verticalStep: 3.9,
-    scatterRadius: 4.8,
+    groundY: 82.0,
+    verticalStep: 3.7,
+    scatterRadius: 4.6,
     samuraiStartX: 11.0,
     samuraiEndX: 115.0,
-    samuraiBaseY: 74.5,
+    samuraiBaseY: 75.5,
     samuraiShadowOffsetY: 9.2,
   },
 };
 
+// Ascending order by prize tier: 3RD = 3 pots, 2ND = 4 pots, 1ST = 5 pots (largest)
 const STACK_DEFS = [
-  { id: 0, potCount: 4, sprites: ["pot-4.png", "pot-3.png", "pot-2.png", "pot-1.png"] },
-  { id: 1, potCount: 5, sprites: ["pot-4.png", "pot-3.png", "pot-2.png", "pot-1.png", "pot-2.png"] },
-  { id: 2, potCount: 4, sprites: ["pot-4.png", "pot-3.png", "pot-2.png", "pot-1.png"] },
+  { id: 0, potCount: 3, sprites: [4, 3, 2] },
+  { id: 1, potCount: 4, sprites: [4, 3, 2, 1] },
+  { id: 2, potCount: 5, sprites: [4, 3, 2, 1, 2] },
+];
+
+const DEFAULT_PRIZES = [
+  {
+    tier: "THIRD",
+    sealedKanji: "参",
+    sealedSub: "3RD · SEALED",
+    verticalNote: "敢闘賞",
+    kanjiHero: "三位",
+    hanko: "入賞",
+    tierLabel: "3RD PLACE · TECHNICAL",
+    bounty: "₹25,000",
+    perk: "2TB NVMe SSD + API Credits & Bronze Seal",
+  },
+  {
+    tier: "RUNNER_UP",
+    sealedKanji: "弐",
+    sealedSub: "2ND · SEALED",
+    verticalNote: "準優勝",
+    kanjiHero: "準優勝",
+    hanko: "特選",
+    tierLabel: "2ND PLACE · RUNNER-UP",
+    bounty: "₹50,000",
+    perk: "Studio Audio + Mechanical Kit & Mentorship",
+  },
+  {
+    tier: "CHAMPION",
+    sealedKanji: "極",
+    sealedSub: "1ST · SEALED",
+    verticalNote: "最優秀賞",
+    kanjiHero: "優勝",
+    hanko: "極上",
+    tierLabel: "1ST PLACE · CHAMPION",
+    bounty: "₹1,00,000",
+    perk: "Pro Workstation + GPU Credits & Plaque",
+  },
 ];
 
 function clamp01(v) {
@@ -84,20 +123,9 @@ function easeOutCubic(t) {
   return 1 - Math.pow(1 - t, 3);
 }
 
-function easeOutBack(t) {
-  const c1 = 1.45;
-  const c3 = c1 + 1;
-  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-}
-
 export default function NewPrizeSection({
   heading = "PRIZES",
-  prizes = [
-    { rank: "3RD", amount: "₹25,000", tierClass: "nps-card--third" },
-    { rank: "2ND", amount: "₹50,000", tierClass: "nps-card--second" },
-    { rank: "1ST", amount: "₹1,00,000", tierClass: "nps-card--first" },
-  ],
-  cardTheme = "lacquer", // "lacquer" | "parchment" | "twilight"
+  prizes = DEFAULT_PRIZES,
 }) {
   const scrollTrackRef = useRef(null);
   const stickyViewportRef = useRef(null);
@@ -107,6 +135,7 @@ export default function NewPrizeSection({
   const samuraiShadowRef = useRef(null);
   const fxCanvasRef = useRef(null);
   const cardRefs = useRef([]);
+  const slashRefs = useRef([]);
 
   useEffect(() => {
     const scrollTrack = scrollTrackRef.current;
@@ -116,6 +145,7 @@ export default function NewPrizeSection({
     const samuraiWrap = samuraiWrapRef.current;
     const samuraiShadow = samuraiShadowRef.current;
     const fxCanvas = fxCanvasRef.current;
+
     if (!scrollTrack || !stickyViewport || !stageEl || !potsLayer || !fxCanvas) return;
 
     const fxCtx = fxCanvas.getContext("2d");
@@ -155,7 +185,7 @@ export default function NewPrizeSection({
       const pots = [];
       for (let i = 0; i < def.potCount; i++) {
         const potEl = document.createElement("img");
-        potEl.src = assetPath(`/images/new-prize-section/${def.sprites[i]}`);
+        potEl.src = assetPath(`/images/new-prize-section/pot-${def.sprites[i]}.png`);
         potEl.alt = "";
         potEl.className = "nps-pot-sprite";
         potEl.draggable = false;
@@ -184,7 +214,7 @@ export default function NewPrizeSection({
           peakRise: preset.peakRise,
           targetRot: preset.targetRot * (i % 2 === 0 ? 1 : dirFlip),
           bounceHeight: preset.bounceHeight,
-          fallSpan: FALL_SPAN + i * 0.008,
+          fallSpan: FALL_SPAN + i * 0.007,
           preset,
         });
       }
@@ -195,6 +225,7 @@ export default function NewPrizeSection({
         triggerP: 0.5,
         pots,
         cardEl: cardRefs.current[def.id],
+        slashEl: slashRefs.current[def.id],
         lastTriggered: false,
       };
     });
@@ -206,6 +237,9 @@ export default function NewPrizeSection({
         stack.triggerP = getProgressForSamuraiX(sx - activeProfile.triggerOffset);
         if (stack.cardEl) {
           stack.cardEl.style.setProperty("--stack-x", `${sx}%`);
+        }
+        if (stack.slashEl) {
+          stack.slashEl.style.setProperty("--stack-x", `${sx}%`);
         }
         stack.pots.forEach((pot) => {
           pot.baseX = sx;
@@ -358,6 +392,7 @@ export default function NewPrizeSection({
     }
 
     function renderSceneAtProgress(progress, clock) {
+      // 1. Samurai Walk (0.02 -> 0.64)
       const walkFrac = getWalkFraction(progress);
       const samX = getSamuraiX(progress);
       const isMoving = walkFrac > 0 && walkFrac < 1;
@@ -381,25 +416,40 @@ export default function NewPrizeSection({
       samuraiShadow.style.transform = `translate(-50%, -50%) scale(${shadowScale.toFixed(3)})`;
       samuraiShadow.style.opacity = samX > 102 ? String(Math.max(0, 1 - (samX - 102) / 6)) : "1";
 
+      // 2. Ascending Pot Stacks (3 -> 4 -> 5) & Sealed->Revealed Shrine Widgets
       for (const stack of stackModels) {
         const deltaP = progress - stack.triggerP;
         const preTremor = deltaP > -0.015 && deltaP < 0 ? Math.sin(deltaP * 650) * 0.28 : 0;
+        const isUnlocked = deltaP >= 0.004;
 
         if (deltaP >= 0 && !stack.lastTriggered) {
           stack.lastTriggered = true;
           spawnImpactBurst(stack.x + 0.8, activeProfile.groundY, 16);
+          if (stack.cardEl) {
+            stack.cardEl.classList.remove("card-slam-anim");
+            void stack.cardEl.offsetWidth;
+            stack.cardEl.classList.add("card-slam-anim");
+          }
         } else if (deltaP < -0.005) {
           stack.lastTriggered = false;
         }
 
         if (stack.cardEl) {
-          const cardP = clamp01((deltaP - 0.01) / CARD_REVEAL_SPAN);
-          const cardOpacity = easeOutCubic(cardP);
-          const cardScale = 0.84 + 0.16 * easeOutBack(cardP);
-          const cardOffsetY = (1 - easeOutBack(cardP)) * 42;
-          stack.cardEl.style.opacity = cardOpacity.toFixed(3);
-          stack.cardEl.style.transform = `translate(-50%, calc(-50% + ${cardOffsetY.toFixed(1)}px)) scale(${cardScale.toFixed(3)})`;
-          stack.cardEl.classList.toggle("is-interactive", cardP > 0.75);
+          stack.cardEl.classList.toggle("unlocked", isUnlocked);
+          stack.cardEl.classList.toggle("locked", !isUnlocked);
+        }
+
+        // Crescent slash flash as samurai hits stack
+        if (stack.slashEl) {
+          const slashP = clamp01(deltaP / 0.032);
+          const slashAlpha =
+            deltaP > 0 && deltaP < 0.04 ? Math.sin(slashP * Math.PI) * 0.95 : 0;
+          stack.slashEl.style.opacity = slashAlpha.toFixed(3);
+          const dashOffset = 190 * (1 - clamp01(deltaP / 0.018));
+          const paths = stack.slashEl.querySelectorAll("path");
+          paths.forEach((p) => {
+            p.style.strokeDashoffset = dashOffset.toFixed(1);
+          });
         }
 
         for (const pot of stack.pots) {
@@ -495,7 +545,7 @@ export default function NewPrizeSection({
     <section
       ref={scrollTrackRef}
       id="new-prizes"
-      className={`nps-track ${outfit.variable}`}
+      className={`nps-track ${outfit.variable} ${notoSerifJp.variable} ${shippori.variable} ${yuji.variable} ${ibmMono.variable}`}
       aria-label="New Prizes"
     >
       <div ref={stickyViewportRef} className="nps-sticky">
@@ -515,31 +565,78 @@ export default function NewPrizeSection({
             <h2 className="nps-heading">{heading}</h2>
           </div>
 
-          <div className="nps-cards-layer" data-card-theme={cardTheme}>
+          {/* Sealed -> Revealed Shrine Bounty Widgets */}
+          <div className="nps-cards-layer">
             {prizes.map((item, idx) => (
-              <article
-                key={item.rank}
-                ref={(el) => {
-                  cardRefs.current[idx] = el;
-                }}
-                className={`nps-card ${item.tierClass || ""}`}
-                style={{ "--stack-x": `${DEVICE_PROFILES.desktop.stackXs[idx]}%` }}
-              >
-                <div className="nps-frame">
-                  <span className="nps-corner nps-corner--tl" aria-hidden="true" />
-                  <span className="nps-corner nps-corner--tr" aria-hidden="true" />
-                  <span className="nps-corner nps-corner--bl" aria-hidden="true" />
-                  <span className="nps-corner nps-corner--br" aria-hidden="true" />
-                  <div className="nps-rank">{item.rank}</div>
-                  <div className="nps-divider" aria-hidden="true" />
-                  <div className="nps-amount">{item.amount}</div>
-                </div>
-              </article>
+              <div key={item.tier || item.rank || idx}>
+                <article
+                  ref={(el) => {
+                    cardRefs.current[idx] = el;
+                  }}
+                  className="nps-bounty-card locked"
+                  data-tier={item.tier}
+                  style={{ "--stack-x": `${DEVICE_PROFILES.desktop.stackXs[idx]}%` }}
+                >
+                  <div className="nps-card-cover">
+                    <div className="nps-kamon-watermark" aria-hidden="true">❖</div>
+                    <span className="nps-sealed-kanji">{item.sealedKanji}</span>
+                    <span className="nps-sealed-sub">{item.sealedSub}</span>
+                  </div>
+
+                  <div className="nps-card-revealed">
+                    <div className="nps-vertical-note" aria-hidden="true">
+                      {item.verticalNote}
+                    </div>
+                    <div className="nps-revealed-top">
+                      <span className="nps-kanji-hero">{item.kanjiHero}</span>
+                      <span className="nps-hanko-mark">{item.hanko}</span>
+                    </div>
+                    <div className="nps-tier-label">{item.tierLabel}</div>
+                    <div className="nps-sumi-divider" />
+                    <div className="nps-bounty-row">
+                      <span>BOUNTY</span>
+                      <strong>{item.bounty}</strong>
+                    </div>
+                    <p className="nps-bounty-perk">{item.perk}</p>
+                  </div>
+                </article>
+
+                <svg
+                  ref={(el) => {
+                    slashRefs.current[idx] = el;
+                  }}
+                  className="nps-slash-arc"
+                  viewBox="0 0 180 100"
+                  style={{ "--stack-x": `${DEVICE_PROFILES.desktop.stackXs[idx]}%` }}
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12,78 Q92,8 168,36"
+                    fill="none"
+                    stroke="#141210"
+                    strokeWidth="11"
+                    strokeLinecap="round"
+                    strokeDasharray="190"
+                    strokeDashoffset="190"
+                  />
+                  <path
+                    d="M14,76 Q92,10 166,36"
+                    fill="none"
+                    stroke="#fff7e8"
+                    strokeWidth="5.5"
+                    strokeLinecap="round"
+                    strokeDasharray="190"
+                    strokeDashoffset="190"
+                  />
+                </svg>
+              </div>
             ))}
           </div>
 
+          {/* Ascending Pot Stacks (3 -> 4 -> 5) */}
           <div ref={potsLayerRef} className="nps-pots-layer" />
 
+          {/* Ronin / Samurai */}
           <div className="nps-samurai-layer">
             <div ref={samuraiShadowRef} className="nps-samurai-shadow" />
             <div ref={samuraiWrapRef} className="nps-samurai-wrap">

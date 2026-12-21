@@ -18,8 +18,8 @@ export default function Home() {
       <AboutUs />
       <AssortedPrizes />
       <NewPrizeSection />
-      <Themes />
       <Timeline />
+      <Themes />
 
       {/* <EventsGalleryLoader />
       <RunOfShowLoader />

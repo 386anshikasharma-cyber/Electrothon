@@ -9,12 +9,12 @@
   min-height: 120svh;
   display: grid;
   align-items: center;
-  padding: clamp(40px, 7vh, 84px) 4% clamp(40px, 7vh, 84px) 39%;
+  padding: clamp(40px, 7vh, 84px) 4% clamp(40px, 7vh, 84px) 30%;
   position: relative;
   overflow: clip;
-  /* The launch coordinates in motion.mjs match the fingertips in this artwork. */
+  /* The launch coordinates in motion.mjs match the card box / hands in this artwork. */
   background:
-    url("./card-throw-room.png") left center / cover no-repeat,
+    url("./timeline-room-bg.jpg") left center / cover no-repeat,
     #e4c691;
   color: #35190f;
   text-align: center;
@@ -202,7 +202,7 @@
     position: absolute;
     inset: 0 0 auto;
     height: var(--timeline-scene-height);
-    background: url("./card-throw-room.png") left center / cover no-repeat;
+    background: url("./timeline-room-bg.jpg") left center / cover no-repeat;
     pointer-events: none;
   }
   .content { max-width: 450px; margin: 0 auto; }

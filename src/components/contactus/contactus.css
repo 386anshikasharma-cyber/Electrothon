@@ -1,0 +1,212 @@
+.contact-stage {
+    position: relative;
+    width: min(100vw, 177.68vh);
+    aspect-ratio: 1672 / 941;
+    margin: 0 auto;
+    background: url("/images/contact-bg.webp") center / cover no-repeat;
+    overflow: hidden;
+    container-type: inline-size;
+    color: #3d0a0c;
+    font-family: var(--font-cinzel), Georgia, serif;
+}
+
+.contact-form {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+}
+
+.contact-form h1,
+.contact-form label span,
+.contact-honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.contact-form input:not(.contact-honeypot),
+.contact-form textarea {
+    position: absolute;
+    font-family: var(--font-cinzel), Georgia, serif;
+    font-size: 1.35cqw;
+    color: #3d0a0c;
+    background: #f2dfcb;
+    border: 1px solid #bd8f60;
+    border-radius: 0.7cqw;
+    padding: 0 1.6cqw;
+    outline-offset: 3px;
+}
+
+.contact-form textarea {
+    padding-top: 1.3cqw;
+    resize: none;
+}
+
+.contact-name-label input {
+    left: 20.28%;
+    top: 40.81%;
+    width: 28.41%;
+    height: 7.44%;
+}
+
+.contact-email-label input {
+    left: 51.5%;
+    top: 40.81%;
+    width: 28.35%;
+    height: 7.44%;
+}
+
+.contact-message-label textarea {
+    left: 20.28%;
+    top: 55.58%;
+    width: 59.51%;
+    height: 15.94%;
+}
+
+.contact-form .contact-send {
+    position: absolute;
+    left: 39.17%;
+    top: 75.03%;
+    width: 21.83%;
+    height: 7.76%;
+    background: transparent;
+    border: none;
+    border-radius: 1cqw;
+    cursor: pointer;
+    color: transparent;
+    font-size: 0;
+}
+
+.contact-form .contact-send:hover {
+    background: #ffd9a022;
+}
+
+.contact-form .contact-send:disabled {
+    cursor: wait;
+}
+
+.contact-status {
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    top: 84%;
+    text-align: center;
+    font-size: 1.2cqw;
+    font-weight: 700;
+    z-index: 3;
+}
+
+.contact-status:not(:empty) {
+    background: #fbeedfee;
+    padding: 0.5cqw;
+    border-radius: 0.6cqw;
+}
+
+.contact-cat {
+    position: absolute;
+    width: 6.5cqw;
+    height: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.contact-cat img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+@keyframes contact-wag {
+    to {
+        transform: rotate(14deg);
+    }
+}
+
+@media (max-width: 700px) {
+    .contact-stage {
+        width: 100%;
+        min-height: 100vh;
+        aspect-ratio: auto;
+        background-position: center;
+        background-size: auto 100%;
+    }
+
+    .contact-form {
+        position: relative;
+        inset: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 100px 20px 40px;
+        padding: 24px;
+        background: #fbeedfee;
+        border: 1px solid #bd8f60;
+        border-radius: 12px;
+    }
+
+    .contact-form h1,
+    .contact-form label span {
+        position: static;
+        width: auto;
+        height: auto;
+        clip-path: none;
+    }
+
+    .contact-form h1 {
+        text-align: center;
+        font-size: 28px;
+    }
+
+    .contact-form label {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .contact-form input:not(.contact-honeypot),
+    .contact-form textarea,
+    .contact-form .contact-send {
+        position: static;
+        display: block;
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .contact-form input:not(.contact-honeypot),
+    .contact-form .contact-send {
+        height: 48px;
+    }
+
+    .contact-form textarea {
+        height: 130px;
+        padding: 10px;
+    }
+
+    .contact-form .contact-send {
+        background: #5a1118;
+        color: #fbeedf;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+
+    .contact-status {
+        position: static;
+        font-size: 14px;
+    }
+
+    .contact-cat {
+        width: 56px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-cat-tail {
+        animation: none;
+    }
+}

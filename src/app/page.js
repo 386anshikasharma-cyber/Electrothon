@@ -1,4 +1,6 @@
 import Themes from "@/components/Themes/themes";
+import FAQ from "@/components/faq/faq";
+import ContactUs from "@/components/contactus/contactus";
 import MainPage from "@/components/MainPage/MainPage";
 import AboutUs from "@/components/AboutUs/AboutUs";
 import AssortedPrizes from "@/components/assortedprizes/AssortedPrizes";
@@ -20,8 +22,9 @@ export default function Home() {
       <NewPrizeSection />
       <OrganizersCarousel />
       <Timeline />
-      <Themes />
-
+<Themes />
+<FAQ />
+<ContactUs />
       {/* <EventsGalleryLoader />
       <RunOfShowLoader />
       <Sponsors /> */}

@@ -1,8 +1,10 @@
 .contact-stage {
     position: relative;
-    width: min(100vw, 177.68vh);
-    aspect-ratio: 1672 / 941;
-    margin: 0 auto;
+    width: 100vw;
+    height: 100vh;
+    height: 100svh;
+    aspect-ratio: auto;
+    margin: 0;
     background: url("/images/contact-bg.webp") center / cover no-repeat;
     overflow: hidden;
     container-type: inline-size;

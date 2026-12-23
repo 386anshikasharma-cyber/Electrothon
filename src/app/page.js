@@ -8,7 +8,7 @@ import NewPrizeSection from "@/components/NewPrizeSection/NewPrizeSection";
 import OrganizersCarousel from "@/components/Organizers/OrganizersCarousel";
 // import EventsGalleryLoader from "@/components/Gallery/EventsGalleryLoader";
 import Timeline from "@/components/Timeline/Timeline";
-// import Sponsors from "@/components/Sponsors/Sponsors";
+import Sponsors from "@/components/Sponsors/Sponsors";
 import Testimonials from "@/components/Testimonials/Testimonials";
 // import FAQ from "@/components/FAQ/FAQ";
 // import ContactFooter from "@/components/ContactFooter/ContactFooter";
@@ -22,13 +22,13 @@ export default function Home() {
       <NewPrizeSection />
       <OrganizersCarousel />
       <Timeline />
-<Themes />
-<FAQ />
-<ContactUs />
-      {/* <EventsGalleryLoader />
-      <RunOfShowLoader />
-      <Sponsors /> */}
       <Testimonials />
+      <Themes />
+      <Sponsors />
+      <FAQ />
+      <ContactUs />
+      {/* <EventsGalleryLoader />
+      <RunOfShowLoader /> */}
       {/* <FAQ />
       <ContactFooter /> */}
     </>

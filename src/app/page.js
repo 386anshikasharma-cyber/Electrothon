@@ -22,13 +22,13 @@ export default function Home() {
       <NewPrizeSection />
       <OrganizersCarousel />
       <Timeline />
+      <Testimonials />
 <Themes />
 <FAQ />
 <ContactUs />
       {/* <EventsGalleryLoader />
       <RunOfShowLoader />
       <Sponsors /> */}
-      <Testimonials />
       {/* <FAQ />
       <ContactFooter /> */}
     </>

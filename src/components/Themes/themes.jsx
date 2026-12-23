@@ -462,26 +462,19 @@ export default function Themes() {
       top: 0;
       width: 100%;
       height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      height: 100svh;
       overflow: hidden;
       background: #07070d;
     }
 
     #gl {
-      position: relative;
+      position: absolute;
+      inset: 0;
       display: block;
-      width: min(100%, 177.78vh);
-      height: 100vh;
-      margin: 0 auto;
-    }
-
-    @media (max-width: 600px) and (orientation: portrait) {
-      #gl {
-        width: 100%;
-        height: 100vh;
-      }
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none;
+      margin: 0;
     }
   `}</style>
 

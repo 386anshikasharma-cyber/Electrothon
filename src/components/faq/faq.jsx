@@ -233,8 +233,8 @@ export default function ElectrothonFAQ({
             }}
         >
             <style>{`${loadFonts
-                    ? `@import url('https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600&family=Shippori+Mincho:wght@400;500;600&display=swap');`
-                    : ""
+                ? `@import url('https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600&family=Shippori+Mincho:wght@400;500;600&display=swap');`
+                : ""
                 }${CSS}`}</style>
 
             {/* ============ desktop / tablet stage ============ */}
@@ -359,7 +359,7 @@ export default function ElectrothonFAQ({
 const CSS = `
 .faq-root{position:relative;width:100%;min-height:100vh;min-height:100dvh;background:#0b0604;display:grid;place-items:center;overflow:hidden;
   --gold:#e8b765;--gold-hi:#ffd990;--cream:#f6e6c9;--tan:#d9a066;}
-.faq-stage{position:relative;width:min(100vw,calc(100vh * 1672 / 941));width:min(100vw,calc(100dvh * 1672 / 941));aspect-ratio:1672/941;container-type:inline-size;}
+.faq-stage{position:relative;width:100vw;height:100vh;height:100svh;aspect-ratio:auto;container-type:inline-size;overflow:hidden;}
 .faq-inner{position:absolute;inset:0;--u:calc(100cqw / 1672);user-select:none;-webkit-user-select:none}
 .faq-inner img{display:block;-webkit-user-drag:none}
 .faq-plate{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}

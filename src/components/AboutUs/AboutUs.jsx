@@ -242,11 +242,10 @@ export default function ElectrothonAbout({
         height: `${spanVh + 100}dvh`,
       }}
     >
-      <style>{`${
-        loadFonts
+      <style>{`${loadFonts
           ? `@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;800&display=swap');`
           : ""
-      }${CSS}`}</style>
+        }${CSS}`}</style>
 
       <div className="ab-sticky">
         <div className="ab-stage">
@@ -311,7 +310,7 @@ const CSS = `
   --ink:#43271f;--red:#b5483f;--rose:#dfa497;--paper:#f8f5e3;
   --ab-heading-weight:800;--ab-heading-size:92;--ab-long-size:42;--ab-body-size:31;}
 .ab-sticky{position:sticky;top:0;height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;background:#cfe1f3}
-.ab-stage{position:relative;width:min(100vw,calc(100vh * 2688 / 1512));width:min(100vw,calc(100dvh * 2688 / 1512));aspect-ratio:2688/1512;overflow:hidden}
+.ab-stage{position:relative;width:100vw;height:100vh;height:100svh;aspect-ratio:auto;overflow:hidden}
 .ab-inner{position:absolute;inset:0;--u:calc(100cqw / 2688);container-type:inline-size;-webkit-font-smoothing:antialiased}
 .ab-stage{container-type:inline-size}
 .ab-inner{--u:calc(100cqw / 2688)}

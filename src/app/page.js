@@ -5,11 +5,11 @@ import MainPage from "@/components/MainPage/MainPage";
 import AboutUs from "@/components/AboutUs/AboutUs";
 import AssortedPrizes from "@/components/assortedprizes/AssortedPrizes";
 import NewPrizeSection from "@/components/NewPrizeSection/NewPrizeSection";
+import OrganizersCarousel from "@/components/Organizers/OrganizersCarousel";
 // import EventsGalleryLoader from "@/components/Gallery/EventsGalleryLoader";
 import Timeline from "@/components/Timeline/Timeline";
 // import Sponsors from "@/components/Sponsors/Sponsors";
 import Testimonials from "@/components/Testimonials/Testimonials";
-// import Organizers from "@/components/Organisers/Organisers";
 // import FAQ from "@/components/FAQ/FAQ";
 // import ContactFooter from "@/components/ContactFooter/ContactFooter";
 
@@ -20,17 +20,16 @@ export default function Home() {
       <AboutUs />
       <AssortedPrizes />
       <NewPrizeSection />
-      <Themes />
+      <OrganizersCarousel />
       <Timeline />
-      <FAQ />
-      <ContactUs />
-
+<Themes />
+<FAQ />
+<ContactUs />
       {/* <EventsGalleryLoader />
       <RunOfShowLoader />
       <Sponsors /> */}
       <Testimonials />
-      {/* <Organizers />
-      <FAQ />
+      {/* <FAQ />
       <ContactFooter /> */}
     </>
   );

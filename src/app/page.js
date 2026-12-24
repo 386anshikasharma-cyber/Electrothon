@@ -1,4 +1,5 @@
 import Themes from "@/components/Themes/themes";
+import Footer from "@/components/footer/footer";
 import Seam from "../components/Seam/Seam";
 import FAQ from "@/components/faq/faq";
 import ContactUs from "@/components/contactus/contactus";
@@ -36,6 +37,8 @@ export default function Home() {
       <FAQ />
       <Seam color="#A77B70" />
       <ContactUs />
+      <Seam color="#E9B69E" />
+      <Footer />
       {/* <EventsGalleryLoader />
       <RunOfShowLoader /> */}
       {/* <FAQ />

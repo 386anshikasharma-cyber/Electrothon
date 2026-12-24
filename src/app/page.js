@@ -1,4 +1,5 @@
 import Themes from "@/components/Themes/themes";
+import Seam from "../components/Seam/Seam";
 import FAQ from "@/components/faq/faq";
 import ContactUs from "@/components/contactus/contactus";
 import MainPage from "@/components/MainPage/MainPage";
@@ -17,15 +18,23 @@ export default function Home() {
   return (
     <>
       <MainPage />
+      <Seam color="#787080" />
       <AboutUs />
+      <Seam color="#9F736B" />
       <AssortedPrizes />
       <NewPrizeSection />
       <OrganizersCarousel />
+      <Seam color="#88809C" />
       <Timeline />
+      <Seam color="#684052" />
       <Testimonials />
+      <Seam color="#827482" />
       <Themes />
+      <Seam color="#787080" />
       <Sponsors />
+      <Seam color="#443034" />
       <FAQ />
+      <Seam color="#A77B70" />
       <ContactUs />
       {/* <EventsGalleryLoader />
       <RunOfShowLoader /> */}

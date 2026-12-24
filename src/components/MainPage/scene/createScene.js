@@ -3,26 +3,103 @@ import { SCENE_CONFIG } from "./config";
 
 function createPetalTexture() {
   const canvas = document.createElement("canvas");
-  canvas.width = 32;
-  canvas.height = 24;
+  canvas.width = 64;
+  canvas.height = 48;
   const ctx = canvas.getContext("2d");
   if (ctx) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const cx = canvas.width / 2;
     const cy = canvas.height / 2;
-    const grad = ctx.createRadialGradient(cx, cy, 1, cx, cy, cx);
-    grad.addColorStop(0, "rgba(255, 255, 255, 1)");
-    grad.addColorStop(0.65, "rgba(255, 255, 255, 0.85)");
-    grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+    const grad = ctx.createLinearGradient(6, cy, 58, cy);
+    grad.addColorStop(0, "rgba(255, 245, 248, 0.96)");
+    grad.addColorStop(0.55, "rgba(255, 255, 255, 1)");
+    grad.addColorStop(1, "rgba(255, 224, 232, 0.9)");
     ctx.fillStyle = grad;
     ctx.beginPath();
-    ctx.ellipse(cx, cy, cx - 1, cy - 1, 0, 0, Math.PI * 2);
+    ctx.moveTo(6, cy);
+    ctx.bezierCurveTo(10, 6, 36, 4, 57, 13);
+    ctx.quadraticCurveTo(49, cy, 57, 35);
+    ctx.bezierCurveTo(36, 44, 10, 42, 6, cy);
+    ctx.closePath();
+    ctx.shadowColor = "rgba(255, 255, 255, 0.35)";
+    ctx.shadowBlur = 2;
     ctx.fill();
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.needsUpdate = true;
   return tex;
+}
+
+function createPetalMaterial(petalTexture, petalCfg, doorway) {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uMap: { value: petalTexture },
+      uColor: { value: new THREE.Color(petalCfg.color) },
+      uBaseOpacity: { value: petalCfg.opacity },
+      uDoorClip: { value: new THREE.Vector3(doorway.x0, doorway.x1, doorway.y0) },
+      uIndoorClipY: { value: -petalCfg.indoorClipY },
+    },
+    vertexShader: `
+      attribute float aAlpha;
+      varying vec2 vUv;
+      varying float vAlpha;
+      varying vec2 vWorldPos;
+      void main() {
+        vUv = uv;
+        vAlpha = aAlpha;
+        vec4 localPos = vec4(position, 1.0);
+        #ifdef USE_INSTANCING
+          localPos = instanceMatrix * localPos;
+        #endif
+        vec4 worldPos = modelMatrix * localPos;
+        vWorldPos = worldPos.xy;
+        gl_Position = projectionMatrix * viewMatrix * worldPos;
+      }
+    `,
+    fragmentShader: `
+      uniform sampler2D uMap;
+      uniform vec3 uColor;
+      uniform float uBaseOpacity;
+      uniform vec3 uDoorClip;
+      uniform float uIndoorClipY;
+      varying vec2 vUv;
+      varying float vAlpha;
+      varying vec2 vWorldPos;
+      void main() {
+        if (vWorldPos.y > uIndoorClipY) {
+          if (vWorldPos.x < uDoorClip.x || vWorldPos.x > uDoorClip.y || vWorldPos.y > -uDoorClip.z) {
+            discard;
+          }
+        }
+        vec4 tex = texture2D(uMap, vUv);
+        float alpha = tex.a * uBaseOpacity * vAlpha;
+        if (alpha < 0.01) discard;
+        gl_FragColor = vec4(tex.rgb * uColor, alpha);
+        #include <colorspace_fragment>
+      }
+    `,
+    transparent: true,
+    side: THREE.DoubleSide,
+    depthTest: false,
+    depthWrite: false,
+  });
+}
+
+function randomRange(min, max) {
+  return min + Math.random() * (max - min);
+}
+
+function pickCanopy(canopies, isPortrait) {
+  let total = 0;
+  for (let i = 0; i < canopies.length; i++) {
+    total += isPortrait ? canopies[i].portraitWeight : canopies[i].weight;
+  }
+  let r = Math.random() * total;
+  for (let i = 0; i < canopies.length; i++) {
+    r -= isPortrait ? canopies[i].portraitWeight : canopies[i].weight;
+    if (r <= 0) return canopies[i];
+  }
+  return canopies[canopies.length - 1];
 }
 
 function easeInOutCubic(k) {
@@ -215,38 +292,128 @@ export async function createScene({
       catMeshes.push(cat);
     }
 
-    // 4. Petals (single InstancedMesh draw call)
+    // 4. Petals (back deck layer + front floor layer, spawned directly from tree canopies)
     const petalTexture = createPetalTexture();
     loadedTextures.push(petalTexture);
-    const petalGeom = new THREE.PlaneGeometry(petalCfg.width, petalCfg.height);
-    const petalMat = new THREE.MeshBasicMaterial({
-      map: petalTexture,
-      color: petalCfg.color,
-      opacity: petalCfg.opacity,
-      transparent: true,
-      side: THREE.DoubleSide,
-      depthTest: false,
-      depthWrite: false,
-    });
-    const petalsMesh = new THREE.InstancedMesh(
-      petalGeom,
-      petalMat,
-      petalCfg.maxCount
-    );
-    petalsMesh.renderOrder = renderOrder.petals;
-    petalsMesh.frustumCulled = false;
-    scene.add(petalsMesh);
-
-    const petalData = Array.from({ length: petalCfg.maxCount }, () => ({
-      x:
-        initialLayout.left +
-        Math.random() * Math.max(W, initialLayout.visibleWidth),
-      y: Math.random() * H,
-      v: petalCfg.minSpeed + Math.random() * petalCfg.speedRange,
-      p: Math.random() * 7,
-    }));
+    const petalMat = createPetalMaterial(petalTexture, petalCfg, doorway);
     const petalDummy = new THREE.Object3D();
-    let activePetalCount = petalCfg.baseCount;
+
+    const backMaxCount = Math.round(petalCfg.maxCount * (1 - petalCfg.frontRatio));
+    const frontMaxCount = petalCfg.maxCount - backMaxCount;
+    const backCanopies = petalCfg.canopies.filter(
+      (c) => c.layer === "back" || c.layer === "both"
+    );
+    const frontCanopies = petalCfg.canopies.filter(
+      (c) => c.layer === "front" || c.layer === "both"
+    );
+
+    function getTargetGroundY(p, layerName) {
+      if (
+        layerName === "front" &&
+        p.x >= petalCfg.floorGround.centerMinX &&
+        p.x <= petalCfg.floorGround.centerMaxX
+      ) {
+        return Math.max(p.groundY, petalCfg.floorGround.yMinCenter);
+      }
+      return p.groundY;
+    }
+
+    function spawnPetal(p, layerName, isPortrait, preseed = false) {
+      const pool = layerName === "back" ? backCanopies : frontCanopies;
+      const canopy = pickCanopy(pool, isPortrait);
+      const sx = randomRange(canopy.x0, canopy.x1);
+      const sy = randomRange(canopy.y0, canopy.y1);
+      const doorMidX = (doorway.x0 + doorway.x1) / 2;
+
+      p.x = sx;
+      p.y = sy;
+      p.vy = petalCfg.minSpeed + Math.random() * petalCfg.speedRange;
+      // Gentle inward bias keeps petals inside the doorway breeze instead of vanishing behind side walls
+      const inward = sx < doorMidX ? randomRange(2, 16) : randomRange(-16, -2);
+      p.vx = inward + randomRange(-6, 6);
+      p.phase = Math.random() * Math.PI * 2;
+      p.swayAmp = petalCfg.swayAmp * randomRange(0.75, 1.3);
+      p.spinX = randomRange(1.2, 2.2);
+      p.spinY = randomRange(1.4, 2.5);
+      p.spinZ = randomRange(0.8, 1.6);
+      p.scale =
+        layerName === "front" ? randomRange(0.95, 1.25) : randomRange(0.8, 1.05);
+      p.landAngle = randomRange(-0.55, 0.55);
+      p.restDuration = randomRange(petalCfg.restMinTime, petalCfg.restMaxTime);
+      p.age = petalCfg.fadeInTime;
+      p.landedTime = 0;
+
+      if (layerName === "back") {
+        p.groundY = randomRange(petalCfg.deckGround.yMin, petalCfg.deckGround.yMax);
+      } else {
+        p.groundY = randomRange(
+          petalCfg.floorGround.yMinSide,
+          petalCfg.floorGround.yMax
+        );
+      }
+
+      if (preseed) {
+        const roll = Math.random();
+        if (roll < 0.18) {
+          // Some petals start already settled on the deck/floor
+          p.y = getTargetGroundY(p, layerName);
+          p.landedTime = randomRange(0, p.restDuration * 0.75);
+        } else {
+          const frac = randomRange(0.08, 0.92);
+          const targetY = getTargetGroundY(p, layerName);
+          p.y = sy + (targetY - sy) * frac;
+          p.x = clamp(
+            sx + p.vx * ((p.y - sy) / p.vy),
+            doorway.x0 + 18,
+            doorway.x1 - 18
+          );
+          p.age = randomRange(0.1, petalCfg.fadeInTime);
+        }
+      } else {
+        p.age = 0;
+      }
+    }
+
+    function createPetalLayer(layerName, maxCount, order) {
+      const geom = new THREE.PlaneGeometry(petalCfg.width, petalCfg.height);
+      const alphaArray = new Float32Array(maxCount);
+      const alphaAttr = new THREE.InstancedBufferAttribute(alphaArray, 1);
+      alphaAttr.setUsage(THREE.DynamicDrawUsage);
+      geom.setAttribute("aAlpha", alphaAttr);
+
+      const mesh = new THREE.InstancedMesh(geom, petalMat, maxCount);
+      mesh.renderOrder = order;
+      mesh.frustumCulled = false;
+      scene.add(mesh);
+
+      const items = Array.from({ length: maxCount }, () => {
+        const p = {};
+        spawnPetal(p, layerName, initialLayout.isPortrait, true);
+        return p;
+      });
+
+      return {
+        layerName,
+        maxCount,
+        mesh,
+        alphaArray,
+        alphaAttr,
+        items,
+        activeCount: maxCount,
+      };
+    }
+
+    const backPetalLayer = createPetalLayer(
+      "back",
+      backMaxCount,
+      renderOrder.backPetals
+    );
+    const frontPetalLayer = createPetalLayer(
+      "front",
+      frontMaxCount,
+      renderOrder.petals
+    );
+    const petalLayers = [backPetalLayer, frontPetalLayer];
 
     // 5. Lantern pivot groups
     function createLantern(cfg, mirrored = false) {
@@ -331,12 +498,27 @@ export async function createScene({
         );
       }
 
-      activePetalCount = clamp(
-        Math.round((petalCfg.baseCount * layout.visibleWidth) / W),
-        1,
+      const totalActive = clamp(
+        Math.round(
+          (petalCfg.baseCount * Math.max(layout.visibleWidth, 680)) / W
+        ),
+        12,
         petalCfg.maxCount
       );
-      petalsMesh.count = activePetalCount;
+      const frontActive = clamp(
+        Math.round(totalActive * petalCfg.frontRatio),
+        1,
+        frontPetalLayer.maxCount
+      );
+      const backActive = clamp(
+        totalActive - frontActive,
+        1,
+        backPetalLayer.maxCount
+      );
+      backPetalLayer.activeCount = backActive;
+      backPetalLayer.mesh.count = backActive;
+      frontPetalLayer.activeCount = frontActive;
+      frontPetalLayer.mesh.count = frontActive;
     }
 
     applyLayout(initialLayout);
@@ -381,28 +563,73 @@ export async function createScene({
         }
       }
 
-      petalsMesh.visible = k > petalRevealK;
-      if (petalsMesh.visible) {
-        const spawnWidth = Math.max(W, layout.visibleWidth) * 1.4;
-        for (let i = 0; i < activePetalCount; i++) {
-          const p = petalData[i];
+      const showPetals = k > petalRevealK;
+      const globalWind = Math.sin(t * 0.22) * petalCfg.driftX;
+
+      for (let l = 0; l < petalLayers.length; l++) {
+        const layer = petalLayers[l];
+        layer.mesh.visible = showPetals;
+        if (!showPetals) continue;
+
+        for (let i = 0; i < layer.activeCount; i++) {
+          const p = layer.items[i];
+
           if (!reducedMotion && dt > 0) {
-            p.y += p.v * dt;
-            p.x -= p.v * petalCfg.driftXFactor * dt;
-            if (p.y > H || p.x < layout.left - 10) {
-              p.y = petalCfg.spawnY;
-              p.x = layout.left + Math.random() * spawnWidth;
+            const targetGroundY = getTargetGroundY(p, layer.layerName);
+            p.age += dt;
+            if (p.y < targetGroundY) {
+              const airFactor = clamp((targetGroundY - p.y) / 70, 0, 1);
+              const fallFactor = 0.35 + 0.65 * airFactor;
+              p.y = Math.min(targetGroundY, p.y + p.vy * fallFactor * dt);
+              p.x += (p.vx + globalWind) * airFactor * dt;
+
+              // Gently keep airborne petals inside the open doorway
+              if (
+                p.y < petalCfg.indoorClipY &&
+                (p.x < doorway.x0 - 12 || p.x > doorway.x1 + 12)
+              ) {
+                spawnPetal(p, layer.layerName, layout.isPortrait, false);
+              }
+            } else {
+              p.y = targetGroundY;
+              p.landedTime += dt;
+              if (p.landedTime >= p.restDuration + petalCfg.fadeOutTime) {
+                spawnPetal(p, layer.layerName, layout.isPortrait, false);
+              }
             }
           }
+
+          const finalGroundY = getTargetGroundY(p, layer.layerName);
+          const airFactor = clamp((finalGroundY - p.y) / 70, 0, 1);
           const swayX = reducedMotion
             ? 0
-            : Math.sin(t + p.p) * petalCfg.swayAmp;
+            : Math.sin(t * 1.5 + p.phase) * p.swayAmp * airFactor;
+
+          const spawnAlpha = clamp(p.age / petalCfg.fadeInTime, 0, 1);
+          const fadeOutT =
+            p.landedTime > p.restDuration
+              ? clamp(
+                  (p.landedTime - p.restDuration) / petalCfg.fadeOutTime,
+                  0,
+                  1
+                )
+              : 0;
+          layer.alphaArray[i] = spawnAlpha * (1 - fadeOutT);
+
+          const scale = p.scale * (0.65 + 0.35 * spawnAlpha);
           petalDummy.position.set(p.x + swayX, -p.y, 0);
-          petalDummy.rotation.set(t + p.p, t * 1.3, p.p + t * 0.5);
+          petalDummy.scale.set(scale, scale, 1);
+          petalDummy.rotation.set(
+            Math.sin(t * p.spinX + p.phase) * 0.75 * airFactor +
+              1.08 * (1 - airFactor),
+            Math.sin(t * p.spinY + p.phase * 1.7) * 0.65 * airFactor,
+            p.landAngle + Math.sin(t * p.spinZ + p.phase) * 0.9 * airFactor
+          );
           petalDummy.updateMatrix();
-          petalsMesh.setMatrixAt(i, petalDummy.matrix);
+          layer.mesh.setMatrixAt(i, petalDummy.matrix);
         }
-        petalsMesh.instanceMatrix.needsUpdate = true;
+        layer.mesh.instanceMatrix.needsUpdate = true;
+        layer.alphaAttr.needsUpdate = true;
       }
 
       return k;

@@ -1,5 +1,6 @@
 import Themes from "@/components/Themes/themes";
 import Footer from "@/components/footer/footer";
+import FireflyCursor from "@/components/cursor/cursor";
 import Seam from "../components/Seam/Seam";
 import FAQ from "@/components/faq/faq";
 import ContactUs from "@/components/contactus/contactus";
@@ -18,6 +19,7 @@ import Testimonials from "@/components/Testimonials/Testimonials";
 export default function Home() {
   return (
     <>
+      <FireflyCursor />
       <MainPage />
       <Seam color="#787080" />
       <AboutUs />

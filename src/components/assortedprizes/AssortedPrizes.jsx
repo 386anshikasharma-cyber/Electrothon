@@ -3,7 +3,6 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { IBM_Plex_Mono, Noto_Serif_JP, Shippori_Mincho, Yuji_Syuku } from "next/font/google";
-import { bindKatanaAudioUnlock, playKatanaSlash } from "./katanaAudio";
 import "./assorted-prizes.css";
 
 const notoSerifJp = Noto_Serif_JP({ subsets: ["latin"], weight: ["700", "900"], variable: "--font-noto-serif-jp", display: "swap" });
@@ -78,8 +77,6 @@ export default function AssortedPrizes() {
   const fxCanvasRef = useRef(null);
 
   useEffect(() => {
-    bindKatanaAudioUnlock();
-
     const scene = sceneRef.current;
     const courtyardWorld = courtyardWorldRef.current;
     const courtyardBg = courtyardBgRef.current;
@@ -228,9 +225,7 @@ export default function AssortedPrizes() {
     }
 
     function revealCard(card, forceReplay = false) {
-      const isChamp = card.dataset.tier === "CHAMPION";
       if (!forceReplay && card.classList.contains("unlocked")) return;
-      playKatanaSlash(isChamp);
       const stack = card.closest(".stack");
       if (stack) {
         spawnSlashBurst(stack.offsetLeft, scene.clientHeight * 0.82);
@@ -252,8 +247,6 @@ export default function AssortedPrizes() {
       card.addEventListener("pointerdown", handler);
       return { card, handler };
     });
-    const bannerHandler = () => playKatanaSlash(false);
-    trackBanner?.addEventListener("pointerdown", bannerHandler);
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) {
@@ -264,7 +257,6 @@ export default function AssortedPrizes() {
         window.removeEventListener("resize", resizeFxCanvas);
         if (fxRaf) cancelAnimationFrame(fxRaf);
         cardHandlers.forEach(({ card, handler }) => card.removeEventListener("pointerdown", handler));
-        trackBanner?.removeEventListener("pointerdown", bannerHandler);
       };
     }
 
@@ -413,9 +405,10 @@ export default function AssortedPrizes() {
           tl.to(slashArc, { opacity: 0, duration: 0.16, ease: "power2.in" }, contactTime + 0.08);
         }
 
-        tl.to(courtyardWorld, { x: 2.5, y: -1.8, duration: 0.03, ease: "none" }, contactTime);
-        tl.to(courtyardWorld, { x: -2.5, y: 1.8, duration: 0.03, ease: "none" }, contactTime + 0.03);
-        tl.to(courtyardWorld, { x: 0, y: 0, duration: 0.03, ease: "none" }, contactTime + 0.06);
+        // Avoid promoting the whole scene (with backdrop-filter/SVG filters) to a 9.6x GPU layer; Chromium drops tiles when scrubbing back down.
+        tl.to(courtyardWorld, { x: 2.5, y: -1.8, duration: 0.03, ease: "none", force3D: false }, contactTime);
+        tl.to(courtyardWorld, { x: -2.5, y: 1.8, duration: 0.03, ease: "none", force3D: false }, contactTime + 0.03);
+        tl.to(courtyardWorld, { x: 0, y: 0, duration: 0.03, ease: "none", force3D: false }, contactTime + 0.06);
 
         rolls.forEach((roll, i) => {
           const cfg = SCATTER[i];
@@ -447,13 +440,13 @@ export default function AssortedPrizes() {
       tl.to(shrineGlow, { opacity: 0.55, scale: 1.2, duration: 0.85, ease: "power2.out" }, gateTime + 0.15);
 
       const enterTime = gateTime + 0.45;
-      tl.to([prizesTitle, ...cards], { y: -12, opacity: 0, duration: 0.65, ease: "power1.inOut" }, enterTime);
-      tl.to(courtyardWorld, { scale: 9.6, duration: 2.1, ease: "power2.inOut" }, enterTime + 0.1);
+      tl.to([prizesTitle, ...cards], { y: -12, opacity: 0, duration: 0.65, ease: "power1.inOut", force3D: false }, enterTime);
+      tl.to(courtyardWorld, { scale: 9.6, duration: 2.1, ease: "power2.inOut", force3D: false }, enterTime + 0.1);
       tl.to(portalFlash, { opacity: 0.24, duration: 0.7, ease: "power1.inOut" }, enterTime + 0.85);
       tl.fromTo(
         templeInterior,
         { opacity: 0, scale: 1.24 },
-        { opacity: 1, scale: 1, duration: 1.25, ease: "power2.out" },
+        { opacity: 1, scale: 1, duration: 1.25, ease: "power2.out", force3D: false },
         enterTime + 1.0
       );
       tl.to(courtyardWorld, { opacity: 0, duration: 0.85, ease: "power1.inOut" }, enterTime + 1.25);
@@ -475,7 +468,6 @@ export default function AssortedPrizes() {
       window.removeEventListener("resize", resizeFxCanvas);
       if (fxRaf) cancelAnimationFrame(fxRaf);
       cardHandlers.forEach(({ card, handler }) => card.removeEventListener("pointerdown", handler));
-      trackBanner?.removeEventListener("pointerdown", bannerHandler);
     };
   }, []);
 

@@ -131,18 +131,13 @@
 
 .eyebrow {
   display: inline-block;
-  margin: 0 0 clamp(8px, 1.2vh, 12px);
-  padding: 5px 15px;
-  border-radius: 999px;
-  background: rgba(24, 24, 56, 0.62);
-  border: 1px solid rgba(244, 166, 190, 0.42);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 18px rgba(10, 10, 28, 0.45);
+  margin: 0 0 clamp(6px, 1vh, 10px);
   font-family: var(--font-norwester), var(--font-geist-mono), sans-serif;
   font-size: clamp(11px, 1.1vw, 13px);
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: #ffcad8;
+  text-shadow: 0 2px 12px rgba(12, 10, 28, 0.85);
 }
 
 .title {
@@ -157,26 +152,6 @@
   text-shadow:
     0 3px 22px rgba(14, 12, 34, 0.85),
     0 0 28px rgba(240, 140, 166, 0.18);
-}
-
-.divider {
-  display: block;
-  width: clamp(120px, 18vw, 180px);
-  height: 12px;
-  margin: clamp(6px, 1vh, 10px) auto clamp(6px, 0.9vh, 8px);
-  overflow: visible;
-}
-
-.divider line {
-  stroke: #ee8ca4;
-  stroke-opacity: 0.85;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-}
-
-.divider polygon {
-  fill: #ffb4c4;
-  opacity: 0.96;
 }
 
 .subtitle {
@@ -250,9 +225,6 @@
   }
   .title {
     font-size: clamp(1.45rem, 3.8vw, 2.35rem);
-  }
-  .divider {
-    margin: 5px auto 4px;
   }
   .subtitle {
     font-size: 0.78rem;

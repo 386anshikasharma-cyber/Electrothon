@@ -314,13 +314,10 @@ function createOrganizerCardTexture(member, imageEl, orewaFamily, maxAnisotropy 
 
 export default function OrganizersCarousel({
   heading = "MEET THE ORGANIZERS",
-  subtitle,
+  subtitle = "",
   backgroundSrc = "/images/organizers/dojo-sakura-bg.webp",
   members = TEAM_MEMBERS,
 }) {
-  const resolvedSubtitle =
-    subtitle ??
-    `The ${members.length} builders behind Electrothon 9.0 — drag, scroll, or tap any portrait.`;
   const sectionRef = useRef(null);
   const petalLayerRef = useRef(null);
   const viewportRef = useRef(null);
@@ -663,12 +660,7 @@ export default function OrganizersCarousel({
       <header className={styles.header}>
         <p className={styles.eyebrow}>THE DOJO MASTERS</p>
         <h2 className={styles.title}>{heading}</h2>
-        <svg className={styles.divider} viewBox="0 0 170 12" aria-hidden="true">
-          <line x1="4" y1="6" x2="72" y2="6" />
-          <polygon points="85,2 89,6 85,10 81,6" />
-          <line x1="98" y1="6" x2="166" y2="6" />
-        </svg>
-        <p className={styles.subtitle}>{resolvedSubtitle}</p>
+        {subtitle ? <p className={styles.subtitle}>{subtitle}</p> : null}
       </header>
 
       <div

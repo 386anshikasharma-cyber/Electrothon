@@ -6,10 +6,12 @@
   --title-y: 287;
   --subtitle-y: 420;
   --cta-y: 545;
-  --pill-w: 440;
-  --pill-h: 62;
-  --pill-y: 799.5;
+  --pill-w: 352;
+  --pill-h: 50;
+  --pill-y: 805.5;
   --cat-y: 934;
+  --lantern-scale: 1;
+  --lantern-top: calc(112 * var(--u));
   position: relative;
   width: 100%;
   height: 100vh;
@@ -24,9 +26,9 @@
   --title-y: 222;
   --subtitle-y: 367;
   --cta-y: 497;
-  --pill-w: 396;
-  --pill-h: 56;
-  --pill-y: 781;
+  --pill-w: 320;
+  --pill-h: 45;
+  --pill-y: 786;
   --cat-y: 918;
 }
 
@@ -35,11 +37,71 @@
     --title-y: 222;
     --subtitle-y: 367;
     --cta-y: 497;
-    --pill-w: 396;
-    --pill-h: 56;
-    --pill-y: 781;
+    --pill-w: 320;
+    --pill-h: 45;
+    --pill-y: 786;
     --cat-y: 918;
   }
+}
+
+.closedDoorsLayer {
+  position: absolute;
+  inset: 0;
+  background-color: #2a140e;
+  background-repeat: repeat-x;
+  background-position: var(--ox) var(--oy);
+  background-size: calc(1920 * var(--u)) calc(1080 * var(--u));
+  z-index: 0;
+  pointer-events: none;
+}
+
+.closedDoorsFrame {
+  position: absolute;
+  left: calc(var(--ox) + 326 * var(--u));
+  top: calc(var(--oy) + 73 * var(--u));
+  width: calc(1266 * var(--u));
+  height: calc(929 * var(--u));
+  display: flex;
+  overflow: hidden;
+}
+
+.closedDoorHalf {
+  width: 50%;
+  height: 100%;
+  flex: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: calc(100% / (0.618 / 0.689)) 100%;
+}
+
+.closedCat {
+  position: absolute;
+  top: calc(var(--oy) + var(--cat-y) * var(--u));
+  width: calc(133.7 * var(--u) * var(--fit));
+  height: calc(198 * var(--u) * var(--fit));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.closedLanternLeft,
+.closedLanternRight {
+  position: absolute;
+  top: var(--lantern-top);
+  width: calc(177 * var(--u) * var(--lantern-scale));
+  height: calc(382 * var(--u) * var(--lantern-scale));
+  pointer-events: none;
+  user-select: none;
+}
+
+.closedLanternLeft {
+  left: calc(138 * var(--u) * var(--lantern-scale));
+  transform: translateX(-50%);
+}
+
+.closedLanternRight {
+  right: calc(138 * var(--u) * var(--lantern-scale));
+  transform: translateX(50%) scaleX(-1);
 }
 
 .fallbackBg {
@@ -59,8 +121,7 @@
   width: 100%;
   height: 100%;
   opacity: 0;
-  transition: opacity 0.35s ease;
-  z-index: 0;
+  z-index: 1;
 }
 
 .canvasReady {
@@ -93,7 +154,7 @@
   width: calc(197 * var(--u));
   max-width: var(--logo-max-w, none);
   height: auto;
-  z-index: 1;
+  z-index: 3;
   pointer-events: none;
   user-select: none;
 }
@@ -113,7 +174,7 @@
   top: 12px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 3;
+  z-index: 4;
   max-width: 96vw;
   pointer-events: auto;
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
@@ -207,18 +268,9 @@
   background: rgba(255, 255, 255, 0.12);
 }
 
-/* Portrait: hide the mobile MENU button visually while keeping nav links in the DOM for screen readers and keyboard users. Remove these two rules to show the MENU button again. */
+/* Portrait: show compact MENU button centered at top */
 .hero[data-portrait="true"] .nav {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-  pointer-events: none;
+  top: 10px;
 }
 
 .hero[data-portrait="true"] .navDesktop {
@@ -232,16 +284,7 @@
 
 @media (max-width: 699px), (max-aspect-ratio: 11/10) {
   .nav {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-    pointer-events: none;
+    top: 10px;
   }
 
   .navDesktop {
@@ -294,12 +337,12 @@
 .devfolio {
   top: calc(var(--oy) + var(--cta-y) * var(--u));
   font-family: var(--font-nunito), system-ui, -apple-system, sans-serif;
-  font-size: calc(30 * var(--u) * var(--fit));
+  font-size: calc(22 * var(--u) * var(--fit));
   line-height: 1;
   pointer-events: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.6em;
+  gap: 0.55em;
   background: #3770ff;
   color: #ffffff;
   text-decoration: none;
@@ -307,9 +350,23 @@
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 0.5em;
   transform: translate(-50%, -50%);
-  padding: 0.65em 1.1em;
+  padding: 0.6em 1.05em;
   box-shadow: 0 4px 14px rgba(30, 60, 160, 0.3);
   transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.hero[data-portrait="true"] .devfolio {
+  font-size: max(14px, calc(24 * var(--u) * var(--fit)));
+  min-height: 44px;
+  padding: 0.65em 1.15em;
+}
+
+@media (max-width: 699px), (max-aspect-ratio: 11/10) {
+  .devfolio {
+    font-size: max(14px, calc(24 * var(--u) * var(--fit)));
+    min-height: 44px;
+    padding: 0.65em 1.15em;
+  }
 }
 
 .devfolioIcon {
@@ -375,28 +432,49 @@
   font-size: var(--countdown-font-size);
 }
 
+.countdownValueHidden {
+  visibility: hidden;
+}
+
+.countdownValueReady {
+  visibility: visible;
+}
+
 .countdownPill {
   position: absolute;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
   border-radius: 999px;
-  background: #bd2424;
-  color: #ffffff;
-  font-size: calc(30 * var(--u) * var(--fit));
-  letter-spacing: 0.05em;
-  font-weight: 500;
+  background: #6e1420;
+  border: 1.5px solid #d9a94a;
+  color: #ffe3a3;
+  font-family: var(--font-reggae-one), sans-serif;
+  font-size: calc(21 * var(--u) * var(--fit));
+  letter-spacing: 0.04em;
+  font-weight: 400;
   display: flex;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
   line-height: 1;
+  padding: 0 calc(11 * var(--u) * var(--fit));
 }
 
 .hero[data-portrait="true"] .countdownPill {
-  font-size: calc(27 * var(--u) * var(--fit));
+  width: auto !important;
+  height: auto !important;
+  min-width: calc(var(--pill-w) * var(--u) * var(--fit));
+  font-size: max(14px, calc(20 * var(--u) * var(--fit)));
+  padding: 0.5em 1.15em;
 }
 
 @media (max-width: 699px), (max-aspect-ratio: 11/10) {
   .countdownPill {
-    font-size: calc(27 * var(--u) * var(--fit));
+    width: auto !important;
+    height: auto !important;
+    min-width: calc(var(--pill-w) * var(--u) * var(--fit));
+    font-size: max(14px, calc(20 * var(--u) * var(--fit)));
+    padding: 0.5em 1.15em;
   }
 }
 

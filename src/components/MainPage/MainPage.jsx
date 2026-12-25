@@ -6,9 +6,39 @@ import { DEVFOLIO_URL } from "@/config/event";
 import { assetPath } from "@/lib/assetPath";
 import Countdown from "./Countdown";
 import Navbar from "./Navbar";
-import { computeLayout } from "./layout";
-import { getHeroAssets } from "./scene/config";
+import { computeHeroCssVars, computeLayout, DESIGN_HEIGHT, DESIGN_WIDTH } from "./layout";
+import { CATS_AREA, getHeroAssets, SCENE_CONFIG } from "./scene/config";
 import styles from "./MainPage.module.css";
+
+const PRE_PAINT_LAYOUT_SCRIPT = `(() => {
+  var el = document.getElementById("home");
+  if (!el) return;
+  var r = el.getBoundingClientRect();
+  var vw = Math.max(1, r.width);
+  var vh = Math.max(1, r.height);
+  var W = ${DESIGN_WIDTH};
+  var H = ${DESIGN_HEIGHT};
+  var a = vw / vh;
+  var s = a > W / H ? vh / H : Math.max(vw / W, vh / H);
+  var isP = vw < 700 || a < 1.1;
+  var fit = a < 1.1 ? Math.min(1, (0.92 * vw) / (s * 1100)) : 1;
+  var ox = (vw - W * s) / 2;
+  var oy = (vh - H * s) / 2;
+  var ls = fit * (isP ? ${SCENE_CONFIG.lanterns.portraitScale} : 1);
+  var ly0 = isP ? ${SCENE_CONFIG.lanterns.left.portraitY0} : ${SCENE_CONFIG.lanterns.left.y0};
+  if (isP) {
+    var tt = ${SCENE_CONFIG.lanterns.portraitTitleCenterY} - ${SCENE_CONFIG.lanterns.portraitTitleCapHalf} * fit;
+    var mb = tt - ${SCENE_CONFIG.lanterns.portraitMinTitleGap};
+    ly0 = Math.max(${SCENE_CONFIG.lanterns.portraitMinY0}, Math.min(ly0, mb - ${SCENE_CONFIG.lanterns.left.height} * ls));
+  }
+  el.style.setProperty("--u", s + "px");
+  el.style.setProperty("--ox", ox + "px");
+  el.style.setProperty("--oy", oy + "px");
+  el.style.setProperty("--fit", String(fit));
+  el.style.setProperty("--lantern-scale", String(ls));
+  el.style.setProperty("--lantern-top", Math.max(0, oy) + ly0 * s + "px");
+  if (isP) el.dataset.portrait = "true"; else delete el.dataset.portrait;
+})();`;
 
 export default function MainPage() {
   const heroRef = useRef(null);
@@ -20,6 +50,7 @@ export default function MainPage() {
   const [firstFrame, setFirstFrame] = useState(false);
   const [uiVisible, setUiVisible] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
+  const [loadingTimedOut, setLoadingTimedOut] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [perfEnabled, setPerfEnabled] = useState(false);
   const [perfStats, setPerfStats] = useState(null);
@@ -29,10 +60,14 @@ export default function MainPage() {
     const rect = el.getBoundingClientRect();
     const layout = computeLayout(rect.width, rect.height);
     layoutRef.current = layout;
-    el.style.setProperty("--u", `${layout.s}px`);
-    el.style.setProperty("--ox", `${layout.ox}px`);
-    el.style.setProperty("--oy", `${layout.oy}px`);
-    el.style.setProperty("--fit", layout.fit);
+    const vars = computeHeroCssVars(layout, SCENE_CONFIG.lanterns);
+    el.style.setProperty("--u", vars.u);
+    el.style.setProperty("--ox", vars.ox);
+    el.style.setProperty("--oy", vars.oy);
+    el.style.setProperty("--fit", vars.fit);
+    el.style.setProperty("--lantern-scale", vars.lanternScale);
+    el.style.setProperty("--lantern-top", vars.lanternTop);
+
     if (layout.isPortrait) {
       el.dataset.portrait = "true";
     } else {
@@ -60,6 +95,27 @@ export default function MainPage() {
     let sceneInstance = null;
     let isVisible = true;
     let isIntersecting = true;
+    let firstFrameDone = false;
+
+    const preloadUrls = [
+      "/images/MainPage/door.jpg",
+      "/images/MainPage/bg.jpg",
+      "/images/MainPage/cat.png",
+      "/images/MainPage/lantern.png",
+      "/images/MainPage/spec-logo.png",
+      "/images/MainPage/devfolio-d.png",
+    ];
+    for (const url of preloadUrls) {
+      const img = new window.Image();
+      img.fetchPriority = "high";
+      img.src = assetPath(url);
+    }
+
+    const loadTimeoutId = window.setTimeout(() => {
+      if (cancelled || firstFrameDone) return;
+      setLoadingTimedOut(true);
+      setUiVisible(true);
+    }, 4500);
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const initialReduced = motionQuery.matches;
@@ -126,6 +182,8 @@ export default function MainPage() {
           assets: getHeroAssets(),
           reducedMotion: initialReduced,
           onFirstFrame: () => {
+            firstFrameDone = true;
+            window.clearTimeout(loadTimeoutId);
             if (!cancelled) setFirstFrame(true);
           },
           onUiReveal: () => {
@@ -150,6 +208,7 @@ export default function MainPage() {
         updatePlayback();
       })
       .catch(() => {
+        window.clearTimeout(loadTimeoutId);
         if (cancelled) return;
         setWebglFailed(true);
         setUiVisible(true);
@@ -157,6 +216,7 @@ export default function MainPage() {
 
     return () => {
       cancelled = true;
+      window.clearTimeout(loadTimeoutId);
       window.cancelAnimationFrame(initFrameId);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
@@ -174,6 +234,9 @@ export default function MainPage() {
     ? `${styles.ui} ${styles.uiInstant}`
     : `${styles.ui} ${uiVisible ? styles.uiOn : ""}`;
 
+  const showFallback = webglFailed || loadingTimedOut;
+  const showClosedDoors = !firstFrame && !showFallback;
+
   return (
     <section
       id="home"
@@ -181,7 +244,60 @@ export default function MainPage() {
       className={`${styles.hero} ${orewa.variable} ${kogama.variable} ${norwester.variable}`}
       aria-label="Electrothon 9.0 Hero"
     >
-      {webglFailed ? (
+      <script dangerouslySetInnerHTML={{ __html: PRE_PAINT_LAYOUT_SCRIPT }} />
+      {showClosedDoors && (
+        <div
+          aria-hidden="true"
+          className={styles.closedDoorsLayer}
+          style={{
+            backgroundImage: `url(${assetPath("/images/MainPage/bg.jpg")})`,
+          }}
+        >
+          <div className={styles.closedDoorsFrame}>
+            <div
+              className={styles.closedDoorHalf}
+              style={{
+                backgroundImage: `url(${assetPath("/images/MainPage/door.jpg")})`,
+              }}
+            />
+            <div
+              className={styles.closedDoorHalf}
+              style={{
+                backgroundImage: `url(${assetPath("/images/MainPage/door.jpg")})`,
+              }}
+            />
+          </div>
+          {[0, 1, 2, 3].map((i) => (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              key={i}
+              src={assetPath("/images/MainPage/cat.png")}
+              alt=""
+              fetchPriority="high"
+              className={styles.closedCat}
+              style={{
+                left: `calc(var(--ox) + ${CATS_AREA.GROUP_CENTER_X} * var(--u) + (${i} - 1.5) * ${CATS_AREA.CAT_PITCH} * var(--u) * var(--fit))`,
+              }}
+            />
+          ))}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={assetPath("/images/MainPage/lantern.png")}
+            alt=""
+            fetchPriority="high"
+            className={styles.closedLanternLeft}
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={assetPath("/images/MainPage/lantern.png")}
+            alt=""
+            fetchPriority="high"
+            className={styles.closedLanternRight}
+          />
+        </div>
+      )}
+
+      {showFallback ? (
         <div
           aria-hidden="true"
           className={styles.fallbackBg}
@@ -197,17 +313,17 @@ export default function MainPage() {
         />
       )}
 
+      <Navbar ref={navRef} reducedMotion={reducedMotion} />
+
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={assetPath("/images/MainPage/spec-logo.png")}
+        alt="SPEC NITH"
+        draggable={false}
+        className={styles.specLogo}
+      />
+
       <div className={uiClass}>
-        <Navbar ref={navRef} reducedMotion={reducedMotion} />
-
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={assetPath("/images/MainPage/spec-logo.png")}
-          alt="SPEC NITH"
-          draggable={false}
-          className={styles.specLogo}
-        />
-
         <h1 className={`${styles.centered} ${styles.title}`} aria-label="ELECTROTHON 9.0">
           <span aria-hidden="true">ELECTROTHON</span>
           <span aria-hidden="true" className={styles.titleDigits}>9.0</span>
@@ -236,7 +352,7 @@ export default function MainPage() {
         </a>
       </div>
 
-      <Countdown visible={firstFrame || reducedMotion || webglFailed} />
+      <Countdown visible />
 
       {perfEnabled && perfStats && (
         <div className={styles.perfOverlay} aria-hidden="true">

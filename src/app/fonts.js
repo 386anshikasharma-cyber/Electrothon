@@ -1,4 +1,4 @@
-import { Nunito } from "next/font/google";
+import { Nunito, Reggae_One } from "next/font/google";
 import localFont from "next/font/local";
 
 export const japanRamen = localFont({
@@ -46,4 +46,11 @@ export const nunito = Nunito({
   weight: ["700"],
   display: "swap",
   variable: "--font-nunito",
+});
+
+export const reggaeOne = Reggae_One({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-reggae-one",
 });

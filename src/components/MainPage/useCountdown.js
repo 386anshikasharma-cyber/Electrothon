@@ -4,10 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { COUNTDOWN_COPY, REG_CLOSES_AT } from "@/config/event";
 
 const INITIAL_STATE = {
-  days: "--",
-  hours: "--",
-  minutes: "--",
-  seconds: "--",
+  isReady: false,
+  days: "00",
+  hours: "00",
+  minutes: "00",
+  seconds: "00",
   isClosed: false,
   srLabel: COUNTDOWN_COPY.loading,
 };
@@ -66,6 +67,7 @@ export function useCountdown() {
       if (displayKey !== lastDisplayKeyRef.current) {
         lastDisplayKeyRef.current = displayKey;
         setState({
+          isReady: true,
           days: snap.days,
           hours: snap.hours,
           minutes: snap.minutes,

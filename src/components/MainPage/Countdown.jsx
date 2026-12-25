@@ -30,7 +30,7 @@ export default function Countdown({ visible }) {
           <Fragment key={plate.key}>
             <span
               aria-hidden="true"
-              className={styles.countdownValue}
+              className={`${styles.countdownValue} ${countdown.isReady ? styles.countdownValueReady : styles.countdownValueHidden}`}
               style={{
                 left: x,
                 top: valueY,
@@ -41,7 +41,7 @@ export default function Countdown({ visible }) {
             </span>
             <span
               aria-hidden="true"
-              className={styles.countdownUnit}
+              className={`${styles.countdownUnit} ${countdown.isReady ? styles.countdownValueReady : styles.countdownValueHidden}`}
               style={{
                 left: x,
                 top: unitY,
@@ -57,8 +57,8 @@ export default function Countdown({ visible }) {
         aria-hidden="true"
         className={styles.countdownPill}
         style={{
-          left: `calc(var(--ox) + ${CATS_AREA.PILL_CENTER_X} * var(--u) - var(--pill-w) / 2 * var(--u) * var(--fit))`,
-          top: `calc(var(--oy) + var(--pill-y) * var(--u) - var(--pill-h) / 2 * var(--u))`,
+          left: `calc(var(--ox) + ${CATS_AREA.PILL_CENTER_X} * var(--u))`,
+          top: `calc(var(--oy) + var(--pill-y) * var(--u))`,
           width: "calc(var(--pill-w) * var(--u) * var(--fit))",
           height: "calc(var(--pill-h) * var(--u))",
         }}

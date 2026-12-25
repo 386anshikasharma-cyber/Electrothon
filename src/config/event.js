@@ -1,11 +1,11 @@
 // TODO: Update REG_CLOSES_AT to the official Electrothon 9.0 registration deadline.
-export const REG_CLOSES_AT = "2026-12-31T23:59:00+05:30";
+export const REG_CLOSES_AT = "2027-01-15T23:59:00+05:30";
 
 export const DEVFOLIO_URL = "https://electrothon-9.devfolio.co/";
 
 export const COUNTDOWN_COPY = Object.freeze({
   loading: "Registration countdown loading.",
-  beforeDeadline: "Registration closes in",
+  beforeDeadline: "The gates close in",
   afterDeadline: "Registrations closed",
 });
 

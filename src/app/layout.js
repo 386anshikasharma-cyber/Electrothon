@@ -1,5 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import { japanRamen } from "./fonts";
+import { japanRamen, reggaeOne } from "./fonts";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -56,7 +56,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${japanRamen.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${japanRamen.variable} ${reggaeOne.variable}`}
     >
       <body>{children}</body>
     </html>

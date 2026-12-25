@@ -169,6 +169,7 @@ export async function createScene({
   const camera = new THREE.OrthographicCamera(0, 1, 0, -1, -10, 10);
 
   const loader = new THREE.TextureLoader();
+  loader.setCrossOrigin(undefined);
   const loadedTextures = [];
 
   try {

@@ -1,15 +1,27 @@
 "use client";
 
-import { Cinzel } from "next/font/google";
+import { Nunito } from "next/font/google";
+import { useEffect, useRef, useState } from "react";
+import { kogama, norwester, orewa } from "@/app/fonts";
+import { assetPath } from "@/lib/assetPath";
+import "./contactus.css";
 
-const cinzel = Cinzel({
+const nunitoBody = Nunito({
     subsets: ["latin"],
-    variable: "--font-cinzel",
+    weight: ["400", "500", "600", "700"],
+    display: "swap",
+    variable: "--font-contact-nunito",
 });
 
-
-import { useEffect, useRef, useState } from "react";
-import "./contactus.css";
+const PERCHES = [
+    { key: "name", along: 0.78 },
+    { key: "name", along: 0.22 },
+    { key: "email", along: 0.85 },
+    { key: "email", along: 0.2 },
+    { key: "message", along: 0.92 },
+    { key: "message", along: 0.5 },
+    { key: "message", along: 0.08 },
+];
 
 export default function ContactUs() {
     const stageRef = useRef(null);
@@ -40,101 +52,131 @@ export default function ContactUs() {
         };
 
         let pos = { x: 0, y: 0 };
-        let timer;
-        let index = 0;
+        let currentPerch = { key: "message", along: 0.92 };
+        let timer = null;
+        let activeAnim = null;
 
-        const perches = [
-            ["name", 0.05],
-            ["email", 0.9],
-            ["message", 0.5],
-            ["send", 0.5],
-            ["message", 0.02],
-            ["email", 0.1],
-        ];
-
-        function spot(element, along = 0.95) {
+        function spot(element, along = 0.88) {
             const r = element.getBoundingClientRect();
             const s = stage.getBoundingClientRect();
-            const w = cat.offsetWidth;
+            const w = cat.offsetWidth || 84;
+            const h = cat.offsetHeight || 84;
 
             return {
                 x: r.left - s.left + (r.width - w) * along,
-                y: r.top - s.top - w * 0.92,
+                y: r.top - s.top - h * 0.86,
             };
         }
 
-        function jump(element, along = 0.95) {
+        function place(perch) {
+            const element = fields[perch.key];
             if (!element) return;
+            currentPerch = perch;
+            pos = spot(element, perch.along);
+            cat.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
+        }
+
+        function pickRandomPerch() {
+            const candidates = PERCHES.filter(
+                (p) =>
+                    p.key !== currentPerch.key ||
+                    Math.abs(p.along - currentPerch.along) > 0.2
+            );
+            const pool = candidates.length ? candidates : PERCHES;
+            return pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        function jump(element, along = 0.88, key = null) {
+            if (!element) return;
+
+            if (key) {
+                currentPerch = { key, along };
+            }
 
             const to = spot(element, along);
             const from = pos;
+            const tilt = to.x < from.x ? -7 : to.x > from.x ? 7 : 0;
 
-            const move = (x, y, sx = 1, sy = 1) =>
-                `translate(${x}px, ${y}px) scale(${sx}, ${sy})`;
+            const move = (x, y, sx = 1, sy = 1, rot = 0) =>
+                `translate(${x}px, ${y}px) scale(${sx}, ${sy}) rotate(${rot}deg)`;
 
             pos = to;
+
+            if (activeAnim) {
+                activeAnim.cancel();
+                activeAnim = null;
+            }
+
             cat.style.transform = move(to.x, to.y);
 
             if (calm) return;
 
-            cat.animate(
+            const arcHeight = Math.max(46, Math.min(115, cat.offsetWidth * 1.15));
+
+            activeAnim = cat.animate(
                 [
-                    { transform: move(from.x, from.y) },
+                    { transform: move(from.x, from.y, 1, 1, 0) },
                     {
-                        transform: move(from.x, from.y, 1.15, 0.8),
-                        offset: 0.15,
+                        transform: move(from.x, from.y, 1.14, 0.8, 0),
+                        offset: 0.16,
                     },
                     {
                         transform: move(
                             (from.x + to.x) / 2,
-                            Math.min(from.y, to.y) - cat.offsetWidth,
+                            Math.min(from.y, to.y) - arcHeight,
                             0.9,
-                            1.12
+                            1.14,
+                            tilt
                         ),
-                        offset: 0.55,
+                        offset: 0.54,
                     },
                     {
-                        transform: move(to.x, to.y, 1.15, 0.82),
-                        offset: 0.88,
+                        transform: move(to.x, to.y, 1.14, 0.82, 0),
+                        offset: 0.86,
                     },
-                    { transform: move(to.x, to.y) },
+                    { transform: move(to.x, to.y, 1, 1, 0) },
                 ],
-                { duration: 750, easing: "ease-in-out" }
+                { duration: 760, easing: "cubic-bezier(0.32, 0.08, 0.24, 1)" }
             );
         }
 
-        function wander() {
-            clearInterval(timer);
+        function scheduleNextJump() {
+            clearTimeout(timer);
+            if (calm) return;
 
-            if (!calm) {
-                timer = setInterval(() => {
-                    const [id, along] = perches[index++ % perches.length];
-                    jump(fields[id], along);
-                }, 2600);
-            }
+            const delay = 2200 + Math.random() * 1400;
+            timer = setTimeout(() => {
+                const next = pickRandomPerch();
+                jump(fields[next.key], next.along, next.key);
+                scheduleNextJump();
+            }, delay);
         }
 
         function handleCatClick() {
-            const [id, along] = perches[index++ % perches.length];
-            jump(fields[id], along);
+            const next = pickRandomPerch();
+            jump(fields[next.key], next.along, next.key);
+            scheduleNextJump();
         }
 
         function handleResize() {
-            pos = spot(fields.name, 0.05);
-            cat.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
+            place(currentPerch);
         }
 
         const focusHandlers = [];
 
-        Object.values(fields).forEach((element) => {
+        Object.entries(fields).forEach(([key, element]) => {
             if (!element) return;
 
+            const along = key === "message" ? 0.92 : key === "send" ? 0.5 : 0.85;
+
             const onFocus = () => {
-                clearInterval(timer);
-                jump(element);
+                clearTimeout(timer);
+                jump(element, along, key);
             };
 
-            const onBlur = () => wander();
+            const onBlur = () => {
+                scheduleNextJump();
+            };
 
             element.addEventListener("focus", onFocus);
             element.addEventListener("blur", onBlur);
@@ -145,14 +187,29 @@ export default function ContactUs() {
             });
         });
 
+        const resizeObserver = new ResizeObserver(() => {
+            place(currentPerch);
+        });
+        resizeObserver.observe(stage);
+
         cat.addEventListener("click", handleCatClick);
         window.addEventListener("resize", handleResize);
 
-        handleResize();
-        wander();
+        place(currentPerch);
+        scheduleNextJump();
+
+        if (document.fonts?.ready) {
+            document.fonts.ready.then(() => {
+                place(currentPerch);
+            });
+        }
 
         return () => {
-            clearInterval(timer);
+            clearTimeout(timer);
+            if (activeAnim) {
+                activeAnim.cancel();
+            }
+            resizeObserver.disconnect();
             cat.removeEventListener("click", handleCatClick);
             window.removeEventListener("resize", handleResize);
             focusHandlers.forEach((cleanup) => cleanup());
@@ -191,7 +248,7 @@ export default function ContactUs() {
 
             form.reset();
             setStatus("Message sent. We'll reply by email.");
-        } catch (error) {
+        } catch {
             setStatus(
                 "Message not sent. Try again, or email spec@nith.ac.in."
             );
@@ -201,45 +258,58 @@ export default function ContactUs() {
     }
 
     return (
-        <main
-            className={`contact-stage ${cinzel.variable}`}
+        <section
+            id="contacts"
+            className={`contact-stage ${orewa.variable} ${kogama.variable} ${norwester.variable} ${nunitoBody.variable}`}
+            style={{
+                backgroundImage: `url("${assetPath("/images/contact-us-new-bg.png")}")`,
+            }}
             ref={stageRef}
+            aria-labelledby="contact-hero-title"
         >
-            <form className="contact-form" onSubmit={handleSubmit}>
-                <h1>Contact Us</h1>
+            <h2 id="contact-hero-title" className="contact-hero-title">
+                <span>Let&apos;s talk about everything</span>
+                <span className="contact-hero-bang">!</span>
+            </h2>
 
-                <label className="contact-name-label">
-                    <span>Name</span>
-                    <input
-                        ref={nameRef}
-                        id="contact-name"
-                        name="name"
-                        placeholder="Enter your name"
-                        autoComplete="name"
-                        required
-                    />
-                </label>
+            <form className="contact-card" onSubmit={handleSubmit}>
+                <h3 className="contact-card-title">Contact Us</h3>
 
-                <label className="contact-email-label">
-                    <span>Email</span>
-                    <input
-                        ref={emailRef}
-                        id="contact-email"
-                        name="email"
-                        type="email"
-                        placeholder="Enter your email"
-                        autoComplete="email"
-                        required
-                    />
-                </label>
+                <div className="contact-row">
+                    <label className="contact-field" htmlFor="contact-name">
+                        <span className="contact-label">Name</span>
+                        <input
+                            ref={nameRef}
+                            id="contact-name"
+                            name="name"
+                            type="text"
+                            placeholder="Enter your name"
+                            autoComplete="name"
+                            required
+                        />
+                    </label>
 
-                <label className="contact-message-label">
-                    <span>Message</span>
+                    <label className="contact-field" htmlFor="contact-email">
+                        <span className="contact-label">Email</span>
+                        <input
+                            ref={emailRef}
+                            id="contact-email"
+                            name="email"
+                            type="email"
+                            placeholder="Enter your email"
+                            autoComplete="email"
+                            required
+                        />
+                    </label>
+                </div>
+
+                <label className="contact-field" htmlFor="contact-message">
+                    <span className="contact-label">Message</span>
                     <textarea
                         ref={messageRef}
                         id="contact-message"
                         name="message"
-                        placeholder="Enter your message"
+                        placeholder="Write your message here..."
                         required
                     />
                 </label>
@@ -252,14 +322,16 @@ export default function ContactUs() {
                     autoComplete="off"
                 />
 
-                <button
-                    ref={sendRef}
-                    className="contact-send"
-                    type="submit"
-                    disabled={sending}
-                >
-                    Send Message
-                </button>
+                <div className="contact-actions">
+                    <button
+                        ref={sendRef}
+                        className="contact-send"
+                        type="submit"
+                        disabled={sending}
+                    >
+                        {sending ? "Sending..." : "Send Message"}
+                    </button>
+                </div>
 
                 <p className="contact-status" role="status">
                     {status}
@@ -271,9 +343,15 @@ export default function ContactUs() {
                 className="contact-cat"
                 type="button"
                 aria-label="Make the cat jump"
+                title="Click to make the cat jump"
             >
-                <img src="/images/contact-cat.webp" alt="" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                    src={assetPath("/images/contact-cat.webp")}
+                    alt=""
+                    draggable={false}
+                />
             </button>
-        </main>
+        </section>
     );
 }

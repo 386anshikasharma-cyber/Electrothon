@@ -2,30 +2,32 @@
 "use client";
 
 import {
-    FaGithub,
-    FaLinkedin,
-    FaXTwitter,
-    FaInstagram,
-    FaEnvelope,
+  FaGithub,
+  FaLinkedin,
+  FaXTwitter,
+  FaInstagram,
+  FaEnvelope,
 } from "react-icons/fa6";
+import { kogama } from "@/app/fonts";
+import { assetPath } from "@/lib/assetPath";
 
 const RESOURCES = [
-    { label: "SPEC NITH", href: "https://spec.nith.ac.in/" },
-    { label: "Code of Conduct", href: "#" },
-    { label: "MLH Code of Conduct", href: "#" },
-    { label: "Hacker Guide", href: "#" },
+  { label: "SPEC NITH", href: "https://spec.nith.ac.in/" },
+  { label: "Code of Conduct", href: "https://electrothon-9-0-codeofconduct.vercel.app/" },
+  { label: "MLH Code of Conduct", href: "#" },
+  { label: "Hacker Guide", href: "#" },
 ];
 
 const SOCIALS = [
-    { label: "GitHub", href: "https://github.com/spec-nith/spec-nith.github.io", Icon: FaGithub },
-    { label: "LinkedIn", href: "https://www.linkedin.com/company/s-p-e-c-nith/", Icon: FaLinkedin },
-    { label: "X", href: "#", Icon: FaXTwitter },
-    { label: "Instagram", href: "https://www.instagram.com/s.p.e.c_nith/?hl=en", Icon: FaInstagram },
-    { label: "Email", href: "mailto:spec@nith.ac.in", Icon: FaEnvelope },
+  { label: "GitHub", href: "https://github.com/spec-nith/spec-nith.github.io", Icon: FaGithub },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/s-p-e-c-nith/", Icon: FaLinkedin },
+  { label: "X", href: "https://x.com/spec__nith/", Icon: FaXTwitter },
+  { label: "Instagram", href: "https://www.instagram.com/s.p.e.c_nith/?hl=en", Icon: FaInstagram },
+  { label: "Email", href: "mailto:spec@nith.ac.in", Icon: FaEnvelope },
 ];
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 .e9-footer,
 .e9-footer * {
@@ -145,34 +147,19 @@ const CSS = `
   text-decoration: none;
 }
 
-.e9-footer .e9-brand-mark {
-  width: 54px;
-  height: 54px;
-  flex: none;
-}
-
-.e9-footer .e9-brand-word {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 1;
-  font-size: 25px;
-  font-weight: 700;
-  letter-spacing: .08em;
-}
-
-.e9-footer .e9-brand-word small {
-  margin-top: 6px;
-  color: rgba(255, 226, 224, .78);
-  font-size: 10px;
-  letter-spacing: .28em;
+.e9-footer .e9-brand-logo {
+  display: block;
+  width: min(190px, 100%);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 10px rgba(35, 10, 30, .35));
 }
 
 .e9-footer .e9-grid h3 {
   margin: 0 0 17px;
   color: #fff2e9;
-  font-family: 'Bungee', sans-serif;
-  font-size: 15px;
+  font-family: var(--font-kogama), sans-serif;
+  font-size: 20px;
   font-weight: 400;
   letter-spacing: .07em;
   text-shadow: 0 2px 12px rgba(35, 10, 30, .3);
@@ -321,103 +308,97 @@ const CSS = `
 `;
 
 export default function Footer() {
-    return (
-        <footer className="e9-footer" id="site-footer">
-            <style>{CSS}</style>
+  return (
+    <footer className={`e9-footer ${kogama.variable}`} id="site-footer">
+      <style>{CSS}</style>
 
-            <div className="e9-sky-glow" aria-hidden="true" />
+      <div className="e9-sky-glow" aria-hidden="true" />
 
-            <div className="e9-dragon-stage" aria-hidden="true">
-                <img className="e9-dragon" src="/dragon-rider.webp" alt="" />
+      <div className="e9-dragon-stage" aria-hidden="true">
+        <img className="e9-dragon" src="/dragon-rider.webp" alt="" />
+      </div>
+
+      <section
+        className="e9-footer-info"
+        aria-label="SPEC NITH footer information"
+      >
+        <div className="e9-grid">
+          <div>
+            <a className="e9-brand" href="#top" aria-label="SPEC NITH">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="e9-brand-logo"
+                src={assetPath("/images/MainPage/spec-logo.png")}
+                alt="SPEC NITH"
+                draggable={false}
+              />
+            </a>
+          </div>
+
+          <nav aria-label="Resources">
+            <h3>RESOURCES</h3>
+            <ul>
+              {RESOURCES.map((item) => {
+                const isExternal = item.href.startsWith("http");
+                return (
+                  <li key={item.label}>
+                    <a
+                      className="e9-link"
+                      href={item.href}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div>
+            <h3>ADDRESS</h3>
+            <ul>
+              <li>NIT Hamirpur</li>
+              <li>Hamirpur, Himachal Pradesh</li>
+              <li>India - 177005</li>
+              <li>
+                <a className="e9-link" href="#">
+                  Venue Guide
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>CONNECT</h3>
+            <div className="e9-socials">
+              {SOCIALS.map(({ label, href, Icon }) => {
+                const isExternal = href.startsWith("http");
+                return (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    title={label}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noopener noreferrer" : undefined}
+                  >
+                    <Icon />
+                  </a>
+                );
+              })}
             </div>
+            <a className="e9-cta" href="https://electrothon-8-0.vercel.app/" target="_blank">
+              ELECTROTHON 8.0
+            </a>
+          </div>
+        </div>
 
-            <section
-                className="e9-footer-info"
-                aria-label="SPEC NITH footer information"
-            >
-                <div className="e9-grid">
-                    <div>
-                        <a className="e9-brand" href="#top" aria-label="SPEC NITH">
-                            <svg
-                                className="e9-brand-mark"
-                                viewBox="0 0 64 64"
-                                fill="none"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    d="M49.5 14.5A24 24 0 1 0 51.5 47.5"
-                                    stroke="currentColor"
-                                    strokeWidth="2.6"
-                                    strokeLinecap="round"
-                                />
-                                <path
-                                    d="M12 25H26L31 20H44M10 32H36L41 27H50M13 39H28L33 44H46M21 16L25 20M20 47L25 42"
-                                    stroke="currentColor"
-                                    strokeWidth="2.2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-                                <circle cx="46" cy="20" r="2.6" fill="currentColor" />
-                                <circle cx="52" cy="27" r="2.6" fill="currentColor" />
-                                <circle cx="48" cy="44" r="2.6" fill="currentColor" />
-                                <circle cx="20" cy="15" r="2.2" fill="currentColor" />
-                                <circle cx="19" cy="48" r="2.2" fill="currentColor" />
-                                <circle cx="29" cy="32" r="2.3" fill="currentColor" />
-                            </svg>
-
-                            <span className="e9-brand-word">
-                                Spec
-                                <small>NITH</small>
-                            </span>
-                        </a>
-                    </div>
-
-                    <nav aria-label="Resources">
-                        <h3>RESOURCES</h3>
-                        <ul>
-                            {RESOURCES.map((item) => (
-                                <li key={item.label}>
-                                    <a className="e9-link" href={item.href}>
-                                        {item.label}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
-
-                    <div>
-                        <h3>ADDRESS</h3>
-                        <ul>
-                            <li>NIT Hamirpur</li>
-                            <li>Hamirpur, Himachal Pradesh</li>
-                            <li>India - 177005</li>
-                            <li>
-                                <a className="e9-link" href="#">
-                                    Venue Guide
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3>CONNECT</h3>
-                        <div className="e9-socials">
-                            {SOCIALS.map(({ label, href, Icon }) => (
-                                <a key={label} href={href} aria-label={label} title={label}>
-                                    <Icon />
-                                </a>
-                            ))}
-                        </div>
-                        <a className="e9-cta" href="#">
-                            ELECTROTHON 9.0
-                        </a>
-                    </div>
-                </div>
-
-                <p className="e9-copy">
-                    <span>© 2026, SPEC NITH. All rights reserved.</span>
-                </p>
-            </section>
-        </footer>
-    );
+        <p className="e9-copy">
+          <span>© 2026, SPEC NITH. All rights reserved.</span>
+        </p>
+      </section>
+    </footer>
+  );
 }

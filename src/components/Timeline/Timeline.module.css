@@ -34,6 +34,7 @@
 }
 
 .content h1 {
+  text-transform: uppercase;
   display: inline-block;
   position: relative;
   font-size: clamp(38px, 5vw, 78px);
@@ -209,7 +210,9 @@
   .content > [data-timeline-motion] {
     position: absolute;
     top: 24px;
-    right: 4%;
+    left: 0;
+    right: 0;
+    text-align: center;
   }
   .content h1 { font-size: clamp(29px, 7vw, 58px); margin: 0; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }

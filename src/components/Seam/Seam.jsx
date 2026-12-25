@@ -1,4 +1,5 @@
-export default function Seam({ color, height = "12vh" }) {
+
+export default function Seam({ color = "#72566F", height = "12vh" }) {
     return (
         <div style={{ position: "relative", height: 0, zIndex: 5 }}>
             <div

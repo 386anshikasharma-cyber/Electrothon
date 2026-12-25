@@ -1,0 +1,122 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Noto+Serif+JP:wght@900&display=swap");
+
+.section {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  color: #f3e6cf;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  background-color: #14090c;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(110px, 14vw, 150px) 20px clamp(80px, 10vw, 130px);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.title {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(34px, 7.5vw, 84px);
+  line-height: 1.05;
+  letter-spacing: 0.14em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+}
+.jp {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 900;
+  font-size: clamp(26px, 5vw, 60px);
+  line-height: 1;
+  color: #e9c46a;
+  letter-spacing: 0.12em;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.85);
+}
+
+/* ---------- ROW: 3 side by side on laptop, wraps on smaller screens ---------- */
+.row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 40px 36px;
+  margin-top: clamp(50px, 8vw, 90px);
+}
+
+/* ---------- PLANK ---------- */
+.plank {
+  position: relative;
+  display: block;
+  width: min(320px, 88vw);
+  text-decoration: none;
+  transform-origin: 50% 0;
+  transition: transform 0.8s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.6s ease;
+  filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.6));
+  -webkit-tap-highlight-color: transparent;
+}
+.plankImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* logo sits on the wooden part of the plank */
+.logoBox {
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  top: 25%;
+  bottom: 18%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logoBox img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+.nameText {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: #f3e6cf;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* scroll animation states */
+.hidden {
+  opacity: 0;
+  transform: translateY(-46px) rotate(-4deg);
+}
+.shown {
+  opacity: 1;
+  transform: none;
+}
+.shown:hover,
+.shown:focus-visible {
+  transform: rotate(-3deg);
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .row { gap: 30px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plank { transition: none; }
+}

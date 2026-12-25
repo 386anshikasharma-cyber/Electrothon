@@ -4,15 +4,16 @@ const smoothstep = (value) => {
   return t * t * (3 - 2 * t);
 };
 
-// Exact 1774 × 887 image coordinates: the extended fingertips (662, 354).
+// Exact 1344 × 756 (16:9) image coordinates: the open lacquer card box / hands (215, 495).
 // Both backgrounds use left center / cover.
 export function getHandOrigin(stage, sceneHeight = 0) {
   const height = sceneHeight || stage.height;
-  const width = Math.max(stage.width, height * 2);
-  const renderedHeight = width / 2;
+  const aspect = 1344 / 756;
+  const width = Math.max(stage.width, height * aspect);
+  const renderedHeight = width / aspect;
   return {
-    x: stage.left + width * (662 / 1774),
-    y: stage.top + (height - renderedHeight) / 2 + renderedHeight * (354 / 887),
+    x: stage.left + width * (215 / 1344),
+    y: stage.top + (height - renderedHeight) / 2 + renderedHeight * (495 / 756),
   };
 }
 

@@ -24,6 +24,7 @@ export default function Home() {
       <AboutUs />
       <Seam color="#9F736B" />
       <AssortedPrizes />
+      <Seam color="#787080" />
       <OrganizersCarousel />
       <Seam color="#88809C" />
       <Timeline />
@@ -37,7 +38,7 @@ export default function Home() {
       <FAQ />
       <Seam color="#A77B70" />
       <ContactUs />
-      <Seam color="#E4D7C8" height="16vh" />
+     <Seam color="#F0CDB8" height="9vh" />
       <Footer />
     </>
   );
